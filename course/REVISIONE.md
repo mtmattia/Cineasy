@@ -1,33 +1,26 @@
 # Revisione del corso
 
-Il testo in `corso.md` è importato **così com'è**. Qui sotto i punti da decidere: niente è stato corretto d'ufficio.
+Correzioni applicate a `corso.md` (approvate da Mattia, 2026-12-03).
 
 ## Regola "ogni lezione usa solo caratteri già visti"
 
 `python3 scripts/build_course.py` controlla parole, frasi e componenti: **0 violazioni**.
 
-Due spiegazioni citano però un carattere che arriva dopo:
+- L6: 妈 ora viene prima di 吗 (la spiegazione di 吗 rimanda a 妈).
+- L7: la nota di 我很好 non cita più 是 (arriva in L9).
 
-| Dove | Problema | Proposta |
-|---|---|---|
-| L6 · 吗 | "Stesso trucco di 妈", ma 妈 è la riga successiva | Mettere 妈 prima di 吗 |
-| L7 · 我很好 | La nota cita 是, introdotto in L9 | "Con gli aggettivi non serve il verbo essere" |
-
-Gli altri rimandi (亻, 氵, 扌, 讠, 龵, forme tradizionali 門 馬 車 愛 飛 開) sono varianti di componenti già visti: ok.
+Avvisi rimasti, accettati: rimandi a varianti di componenti (亻 氵 扌 讠 龵), forme tradizionali (門 馬 車 愛 飛 開) e rimandi in avanti dentro la stessa lezione (尔→你, 也→他/她).
 
 ## Pinyin e pronuncia
 
-| Dove | Problema | Proposta |
-|---|---|---|
-| L15 · 几 | Con il senso "tavolino" si legge **jī** (茶几 chájī). **jǐ** è "quanti" | Pinyin jī, oppure aggiungere "jǐ = quanti?" |
-| L12 · 他不去 | 不 davanti al 4° tono diventa **bú**: tā bú qù | Segnare bú o aggiungere una nota sul cambio tono di 不 |
-| L6 · 你好 | Due 3° toni: il primo si legge al 2° (ní hǎo) | Nota sul cambio tono (si scrive comunque nǐ hǎo) |
-| L13 · 中国人 | Il pinyin standard scrive unito: Zhōngguórén | Facoltativo |
+- L15 · 几 "tavolino": **jī** (jǐ = "quanti?", ora citato nella spiegazione).
+- L12 · 他不去: **tā bú qù**, con nota sul cambio tono di 不.
+- L6 · 你好: nota sul doppio 3° tono (si pronuncia ní hǎo).
+- L13 · 中国人: **Zhōngguórén** scritto unito.
 
-## Etimologie (semplificazioni accettabili, da sapere)
+## Etimologie
 
-- **有**: la mano in alto è 又 (mano destra), non 手. Dire "una mano (ナ)" senza citare 手 è più preciso.
-- **ナ** in L14 (手): viene da 又/𠂇, non da 手; 龵 e 扌 invece sì.
-- **问** e **机**: 门 e 几 sono soprattutto la parte del **suono** (mén→wèn, jǐ→jī). Il trucco mnemonico va bene, ma è un'occasione per ripetere la regola senso+suono di L6.
-- **明**: la forma antica era 囧 (finestra) + 月; 日 + 月 è la lettura popolare, ok per memorizzare.
-- **吃**: anche qui 乞 dà il suono (qǐ→chī).
+- 手: tolto ナ dalle forme di 手 (ナ viene da un'altra "mano").
+- 有: la mano è ナ, "una mano antica parente di 手".
+- 问, 机, 吃: aggiunto che 门, 几, 乞 danno anche il suono (regola senso + suono di L6).
+- 明: lasciato 日 + 月, lettura popolare utile per memorizzare.

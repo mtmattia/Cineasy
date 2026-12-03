@@ -224,7 +224,7 @@
             "门",
             "口"
           ],
-          "logica": "Una bocca alla porta: bussi e domandi.",
+          "logica": "Una bocca alla porta: bussi e domandi. 门 dà anche il suono: mén → wèn.",
           "icona": "❓"
         },
         {
@@ -424,17 +424,6 @@
           "icona": "🐴"
         },
         {
-          "hanzi": "吗",
-          "pinyin": "ma",
-          "significato": "? (domanda)",
-          "componenti": [
-            "口",
-            "马"
-          ],
-          "logica": "Bocca + suono “ma”: la particella da dire a fine domanda. Stesso trucco di 妈.",
-          "icona": "❔"
-        },
-        {
           "hanzi": "妈",
           "pinyin": "mā",
           "significato": "mamma",
@@ -444,6 +433,17 @@
           ],
           "logica": "女 dà il senso (donna), 马 dà solo il suono “ma”. Circa l’80% dei caratteri funziona così: un pezzo per il senso, uno per il suono.",
           "icona": "👩‍👦"
+        },
+        {
+          "hanzi": "吗",
+          "pinyin": "ma",
+          "significato": "? (domanda)",
+          "componenti": [
+            "口",
+            "马"
+          ],
+          "logica": "Bocca + suono “ma”: la particella da dire a fine domanda. Stesso trucco di 妈.",
+          "icona": "❔"
         }
       ],
       "parole": [
@@ -471,7 +471,7 @@
           "pinyin": "nǐ hǎo",
           "traduzione": "Ciao",
           "alla_lettera": "tu · bene",
-          "nota": "Il saluto è letteralmente “tu bene”.",
+          "nota": "Il saluto è letteralmente “tu bene”. Due 3° toni di fila: il primo si pronuncia al 2°, ní hǎo.",
           "scena": [
             {
               "emoji": "🚶 🚶",
@@ -560,7 +560,7 @@
           "pinyin": "wǒ hěn hǎo",
           "traduzione": "Sto bene",
           "alla_lettera": "io · molto · bene",
-          "nota": "Con gli aggettivi non si usa 是: ci va 很, che fa da collante.",
+          "nota": "Con gli aggettivi non serve il verbo “essere”: ci va 很, che fa da collante.",
           "scena": [
             {
               "emoji": "🤔❔",
@@ -1061,10 +1061,10 @@
       "frasi": [
         {
           "hanzi": "他不去",
-          "pinyin": "tā bù qù",
+          "pinyin": "tā bú qù",
           "traduzione": "Lui non va",
           "alla_lettera": "lui · non · andare",
-          "nota": "不 va subito prima del verbo.",
+          "nota": "不 va subito prima del verbo. Davanti a un 4° tono si legge bú.",
           "scena": [
             {
               "emoji": "🎉🚪",
@@ -1192,7 +1192,7 @@
         },
         {
           "hanzi": "中国人",
-          "pinyin": "Zhōngguó rén",
+          "pinyin": "Zhōngguórén",
           "significato": "cinese (persona)",
           "alla_lettera": "centro + paese + persona",
           "nota": "Persona del paese di mezzo. Stesso schema per ogni nazionalità.",
@@ -1211,7 +1211,7 @@
       "frasi": [
         {
           "hanzi": "他是中国人",
-          "pinyin": "tā shì Zhōngguó rén",
+          "pinyin": "tā shì Zhōngguórén",
           "traduzione": "Lui è cinese",
           "alla_lettera": "lui · essere · cinese",
           "nota": "是 non si coniuga mai: vale per io, tu, loro.",
@@ -1254,7 +1254,7 @@
           "pinyin": "shǒu",
           "significato": "mano",
           "componenti": [],
-          "logica": "Cinque dita stilizzate. Dentro altri caratteri si schiaccia (龵, ナ) o diventa 扌.",
+          "logica": "Cinque dita stilizzate. Dentro altri caratteri si schiaccia (龵) o diventa 扌.",
           "icona": "✋"
         },
         {
@@ -1292,7 +1292,7 @@
             "口",
             "乞"
           ],
-          "logica": "Bocca + chiedere: la bocca che vuole cibo.",
+          "logica": "Bocca + chiedere: la bocca che vuole cibo. 乞 dà anche il suono: qǐ → chī.",
           "icona": "🍜"
         },
         {
@@ -1303,7 +1303,7 @@
             "手",
             "月"
           ],
-          "logica": "Una mano che tiene un pezzo di carne: possedere. Qui la mano è ナ e 月 vale “carne”.",
+          "logica": "Una mano che tiene un pezzo di carne: possedere. Qui la mano è ナ, una mano antica parente di 手, e 月 vale “carne”.",
           "icona": "🤲"
         }
       ],
@@ -1377,10 +1377,10 @@
         },
         {
           "hanzi": "几",
-          "pinyin": "jǐ",
+          "pinyin": "jī",
           "significato": "tavolino",
           "componenti": [],
-          "logica": "Un tavolino basso. Dentro altri caratteri suggerisce un congegno.",
+          "logica": "Un tavolino basso. Dentro altri caratteri suggerisce un congegno. Letto jǐ vuol dire “quanti?”.",
           "icona": "🪑"
         },
         {
@@ -1391,7 +1391,7 @@
             "木",
             "几"
           ],
-          "logica": "Legno + congegno: un meccanismo. Oggi compare in tutte le macchine.",
+          "logica": "Legno + congegno: un meccanismo. Oggi compare in tutte le macchine. 几 dà anche il suono: jī.",
           "icona": "⚙️"
         },
         {

@@ -75,7 +75,7 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 |---|---|---|---|
 | 口 | kǒu | bocca | Una bocca aperta, squadrata dal pennello. Vale anche “apertura”. |
 | 门 | mén | porta | La porta a battenti, semplificata da 門. |
-| 问 | wèn | chiedere | 门 + 口 → Una bocca alla porta: bussi e domandi. |
+| 问 | wèn | chiedere | 门 + 口 → Una bocca alla porta: bussi e domandi. 门 dà anche il suono: mén → wèn. |
 | 回 | huí | tornare | 口 + 口 → Un quadrato dentro l’altro: in origine un vortice. Girare, tornare indietro. |
 | 闪 | shǎn | lampo | 门 + 人 → Una persona che passa di colpo davanti alla porta. |
 
@@ -122,8 +122,8 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 | 尔 | ěr | tu (antico) | Il “tu” del cinese classico. Oggi vive dentro 你. |
 | 你 | nǐ | tu | 人 + 尔 → Persona + il “tu” antico: tu. 人 a sinistra diventa 亻. |
 | 马 | mǎ | cavallo | Semplificato da 馬: testa, criniera, zampe. Spesso prestato solo per il suono “ma”. |
-| 吗 | ma | ? (domanda) | 口 + 马 → Bocca + suono “ma”: la particella da dire a fine domanda. Stesso trucco di 妈. |
 | 妈 | mā | mamma | 女 + 马 → 女 dà il senso (donna), 马 dà solo il suono “ma”. Circa l’80% dei caratteri funziona così: un pezzo per il senso, uno per il suono. |
+| 吗 | ma | ? (domanda) | 口 + 马 → Bocca + suono “ma”: la particella da dire a fine domanda. Stesso trucco di 妈. |
 
 ### Parole
 
@@ -134,7 +134,7 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 ### Frasi
 
 - **你好** · nǐ hǎo — *Ciao*  
-  Alla lettera: tu · bene. Il saluto è letteralmente “tu bene”.
+  Alla lettera: tu · bene. Il saluto è letteralmente “tu bene”. Due 3° toni di fila: il primo si pronuncia al 2°, ní hǎo.
 - **你好吗** · nǐ hǎo ma — *Come stai?*  
   Alla lettera: tu · bene · ?. Aggiungi 吗 in fondo e la frase diventa una domanda sì/no.
 
@@ -157,7 +157,7 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 ### Frasi
 
 - **我很好** · wǒ hěn hǎo — *Sto bene*  
-  Alla lettera: io · molto · bene. Con gli aggettivi non si usa 是: ci va 很, che fa da collante.
+  Alla lettera: io · molto · bene. Con gli aggettivi non serve il verbo “essere”: ci va 很, che fa da collante.
 
 **Esercizio:** scrivi ogni carattere 3 volte (l’ultima a memoria), poi copri la colonna “Significato” e ripeti finché non ti viene 3 volte giusto.
 
@@ -289,8 +289,8 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 
 ### Frasi
 
-- **他不去** · tā bù qù — *Lui non va*  
-  Alla lettera: lui · non · andare. 不 va subito prima del verbo.
+- **他不去** · tā bú qù — *Lui non va*  
+  Alla lettera: lui · non · andare. 不 va subito prima del verbo. Davanti a un 4° tono si legge bú.
 - **他也去** · tā yě qù — *Anche lui va*  
   Alla lettera: lui · anche · andare. 也 sta sempre prima del verbo, mai in fondo.
 - **我明天来** · wǒ míngtiān lái — *Vengo domani*  
@@ -318,11 +318,11 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 | Parola | Pinyin | Significato | Alla lettera |
 |---|---|---|---|
 | 中国 | Zhōngguó | Cina | centro + paese — Il paese di mezzo: per gli antichi, il centro del mondo. |
-| 中国人 | Zhōngguó rén | cinese (persona) | centro + paese + persona — Persona del paese di mezzo. Stesso schema per ogni nazionalità. |
+| 中国人 | Zhōngguórén | cinese (persona) | centro + paese + persona — Persona del paese di mezzo. Stesso schema per ogni nazionalità. |
 
 ### Frasi
 
-- **他是中国人** · tā shì Zhōngguó rén — *Lui è cinese*  
+- **他是中国人** · tā shì Zhōngguórén — *Lui è cinese*  
   Alla lettera: lui · essere · cinese. 是 non si coniuga mai: vale per io, tu, loro.
 - **我们明天去中国** · wǒmen míngtiān qù Zhōngguó — *Domani andiamo in Cina*  
   Alla lettera: noi · domani · andare · Cina. Il tempo prima del verbo; il luogo dopo 去 senza “in”.
@@ -337,12 +337,12 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 
 | Carattere | Pinyin | Significato | Logica |
 |---|---|---|---|
-| 手 | shǒu | mano | Cinque dita stilizzate. Dentro altri caratteri si schiaccia (龵, ナ) o diventa 扌. |
+| 手 | shǒu | mano | Cinque dita stilizzate. Dentro altri caratteri si schiaccia (龵) o diventa 扌. |
 | 目 | mù | occhio | Un occhio ruotato in verticale. |
 | 看 | kàn | guardare | 手 + 目 → Una mano sopra gli occhi, a fare ombra per guardare lontano. Qui 手 si schiaccia nella forma 龵. |
 | 乞 | qǐ | implorare, chiedere | Imparentato con 气, il respiro: chiedere, mendicare. |
-| 吃 | chī | mangiare | 口 + 乞 → Bocca + chiedere: la bocca che vuole cibo. |
-| 有 | yǒu | avere | 手 + 月 → Una mano che tiene un pezzo di carne: possedere. Qui la mano è ナ e 月 vale “carne”. |
+| 吃 | chī | mangiare | 口 + 乞 → Bocca + chiedere: la bocca che vuole cibo. 乞 dà anche il suono: qǐ → chī. |
+| 有 | yǒu | avere | 手 + 月 → Una mano che tiene un pezzo di carne: possedere. Qui la mano è ナ, una mano antica parente di 手, e 月 vale “carne”. |
 
 ### Parole
 
@@ -368,8 +368,8 @@ Poche cose per volta: prima capisci il perché, poi scrivi e ripeti. Ogni lezion
 | Carattere | Pinyin | Significato | Logica |
 |---|---|---|---|
 | 电 | diàn | elettricità | Un fulmine che scende dalle nuvole. |
-| 几 | jǐ | tavolino | Un tavolino basso. Dentro altri caratteri suggerisce un congegno. |
-| 机 | jī | macchina | 木 + 几 → Legno + congegno: un meccanismo. Oggi compare in tutte le macchine. |
+| 几 | jī | tavolino | Un tavolino basso. Dentro altri caratteri suggerisce un congegno. Letto jǐ vuol dire “quanti?”. |
+| 机 | jī | macchina | 木 + 几 → Legno + congegno: un meccanismo. Oggi compare in tutte le macchine. 几 dà anche il suono: jī. |
 | 飞 | fēi | volare | Le ali di un uccello in volo, semplificate da 飛. |
 | 开 | kāi | aprire | Due mani che sollevano la sbarra della porta. Il vecchio 開 aveva anche la porta 门 intorno. |
 | 言 | yán | parola | Una bocca 口 con linee di suono sopra. A sinistra, semplificato, diventa 讠. |
