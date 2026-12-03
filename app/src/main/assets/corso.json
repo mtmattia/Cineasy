@@ -1,0 +1,1594 @@
+{
+  "titolo": "Cinese a mattoni",
+  "lezioni": [
+    {
+      "n": 1,
+      "titolo": "Persone",
+      "caratteri": [
+        {
+          "hanzi": "人",
+          "pinyin": "rén",
+          "significato": "persona",
+          "componenti": [],
+          "logica": "Una figura di profilo che cammina: due gambe. A sinistra di un carattere diventa 亻.",
+          "icona": "🧍"
+        },
+        {
+          "hanzi": "大",
+          "pinyin": "dà",
+          "significato": "grande",
+          "componenti": [],
+          "logica": "Una persona con braccia e gambe spalancate: “così grande”.",
+          "icona": "🙆"
+        },
+        {
+          "hanzi": "小",
+          "pinyin": "xiǎo",
+          "significato": "piccolo",
+          "componenti": [],
+          "logica": "Tre granelli: cose minuscole.",
+          "icona": "🐜"
+        },
+        {
+          "hanzi": "天",
+          "pinyin": "tiān",
+          "significato": "cielo, giorno",
+          "componenti": [],
+          "logica": "La persona 大 con una linea sopra la testa: ciò che sta sopra di noi.",
+          "icona": "🌤️"
+        },
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "significato": "seguire",
+          "componenti": [
+            "人",
+            "人"
+          ],
+          "logica": "Una persona dietro l’altra.",
+          "icona": "🚶🚶"
+        },
+        {
+          "hanzi": "众",
+          "pinyin": "zhòng",
+          "significato": "folla",
+          "componenti": [
+            "人",
+            "人",
+            "人"
+          ],
+          "logica": "Tre persone = tante persone.",
+          "icona": "👥"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "大人",
+          "pinyin": "dàrén",
+          "significato": "adulto",
+          "alla_lettera": "grande + persona",
+          "nota": "Una persona grande.",
+          "scena": [
+            {
+              "emoji": "👶🧒",
+              "testo": "Un bambino guarda in su..."
+            },
+            {
+              "emoji": "🧑‍🦳",
+              "testo": "...verso una persona grande."
+            }
+          ]
+        }
+      ],
+      "frasi": []
+    },
+    {
+      "n": 2,
+      "titolo": "Sole e luna",
+      "caratteri": [
+        {
+          "hanzi": "日",
+          "pinyin": "rì",
+          "significato": "sole, giorno",
+          "componenti": [],
+          "logica": "Un cerchio con un punto al centro, reso squadrato. Sole, quindi anche “giorno”.",
+          "icona": "☀️"
+        },
+        {
+          "hanzi": "月",
+          "pinyin": "yuè",
+          "significato": "luna, mese",
+          "componenti": [],
+          "logica": "Una falce di luna. Dentro altri caratteri spesso indica la carne, il corpo.",
+          "icona": "🌙"
+        },
+        {
+          "hanzi": "明",
+          "pinyin": "míng",
+          "significato": "luminoso",
+          "componenti": [
+            "日",
+            "月"
+          ],
+          "logica": "Sole e luna insieme: la massima luce. Anche “il prossimo”, come in “domani”.",
+          "icona": "💡"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "significato": "domani",
+          "alla_lettera": "luminoso + cielo",
+          "nota": "Il giorno successivo.",
+          "scena": [
+            {
+              "emoji": "🌙😴",
+              "testo": "Oggi è finito, si dorme."
+            },
+            {
+              "emoji": "🌅",
+              "testo": "Domattina sorge il sole: è domani."
+            }
+          ]
+        }
+      ],
+      "frasi": []
+    },
+    {
+      "n": 3,
+      "titolo": "Alberi",
+      "caratteri": [
+        {
+          "hanzi": "木",
+          "pinyin": "mù",
+          "significato": "albero",
+          "componenti": [],
+          "logica": "Tronco verticale, rami in alto, radici in basso.",
+          "icona": "🌳"
+        },
+        {
+          "hanzi": "林",
+          "pinyin": "lín",
+          "significato": "bosco",
+          "componenti": [
+            "木",
+            "木"
+          ],
+          "logica": "Due alberi: un boschetto.",
+          "icona": "🌳🌳"
+        },
+        {
+          "hanzi": "森",
+          "pinyin": "sēn",
+          "significato": "foresta fitta",
+          "componenti": [
+            "木",
+            "木",
+            "木"
+          ],
+          "logica": "Tre alberi: in cinese “tre” vuol dire “tanti”.",
+          "icona": "🌲🌲🌲"
+        },
+        {
+          "hanzi": "休",
+          "pinyin": "xiū",
+          "significato": "riposare",
+          "componenti": [
+            "人",
+            "木"
+          ],
+          "logica": "Una persona appoggiata a un albero.",
+          "icona": "😌🌳"
+        },
+        {
+          "hanzi": "尖",
+          "pinyin": "jiān",
+          "significato": "appuntito",
+          "componenti": [
+            "小",
+            "大"
+          ],
+          "logica": "Piccolo sopra, grande sotto: la forma di una punta.",
+          "icona": "🔺"
+        }
+      ],
+      "parole": [],
+      "frasi": []
+    },
+    {
+      "n": 4,
+      "titolo": "Bocche e porte",
+      "caratteri": [
+        {
+          "hanzi": "口",
+          "pinyin": "kǒu",
+          "significato": "bocca",
+          "componenti": [],
+          "logica": "Una bocca aperta, squadrata dal pennello. Vale anche “apertura”.",
+          "icona": "👄"
+        },
+        {
+          "hanzi": "门",
+          "pinyin": "mén",
+          "significato": "porta",
+          "componenti": [],
+          "logica": "La porta a battenti, semplificata da 門.",
+          "icona": "🚪"
+        },
+        {
+          "hanzi": "问",
+          "pinyin": "wèn",
+          "significato": "chiedere",
+          "componenti": [
+            "门",
+            "口"
+          ],
+          "logica": "Una bocca alla porta: bussi e domandi.",
+          "icona": "❓"
+        },
+        {
+          "hanzi": "回",
+          "pinyin": "huí",
+          "significato": "tornare",
+          "componenti": [
+            "口",
+            "口"
+          ],
+          "logica": "Un quadrato dentro l’altro: in origine un vortice. Girare, tornare indietro.",
+          "icona": "🔄"
+        },
+        {
+          "hanzi": "闪",
+          "pinyin": "shǎn",
+          "significato": "lampo",
+          "componenti": [
+            "门",
+            "人"
+          ],
+          "logica": "Una persona che passa di colpo davanti alla porta.",
+          "icona": "⚡"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "人口",
+          "pinyin": "rénkǒu",
+          "significato": "popolazione",
+          "alla_lettera": "persona + bocca",
+          "nota": "Le bocche da sfamare: si contano così le persone.",
+          "scena": [
+            {
+              "emoji": "🏘️",
+              "testo": "Un villaggio."
+            },
+            {
+              "emoji": "👄👄👄👄",
+              "testo": "Si contano le bocche da sfamare."
+            }
+          ]
+        },
+        {
+          "hanzi": "门口",
+          "pinyin": "ménkǒu",
+          "significato": "ingresso",
+          "alla_lettera": "porta + bocca",
+          "nota": "La bocca della porta.",
+          "scena": [
+            {
+              "emoji": "🚶",
+              "testo": "Arrivi a casa..."
+            },
+            {
+              "emoji": "🚪🧍",
+              "testo": "...e ti fermi all'ingresso."
+            }
+          ]
+        },
+        {
+          "hanzi": "大门",
+          "pinyin": "dàmén",
+          "significato": "portone",
+          "alla_lettera": "grande + porta",
+          "nota": "La porta grande.",
+          "scena": [
+            {
+              "emoji": "🏰",
+              "testo": "Un grande palazzo."
+            },
+            {
+              "emoji": "🚪🚪",
+              "testo": "Ha un portone enorme."
+            }
+          ]
+        }
+      ],
+      "frasi": []
+    },
+    {
+      "n": 5,
+      "titolo": "La famiglia",
+      "caratteri": [
+        {
+          "hanzi": "女",
+          "pinyin": "nǚ",
+          "significato": "donna",
+          "componenti": [],
+          "logica": "Nella forma antica, una figura inginocchiata con le braccia incrociate.",
+          "icona": "👩"
+        },
+        {
+          "hanzi": "子",
+          "pinyin": "zǐ",
+          "significato": "bambino",
+          "componenti": [],
+          "logica": "Un neonato in fasce con le braccia aperte.",
+          "icona": "👶"
+        },
+        {
+          "hanzi": "好",
+          "pinyin": "hǎo",
+          "significato": "buono, bene",
+          "componenti": [
+            "女",
+            "子"
+          ],
+          "logica": "Una donna con il suo bambino: qualcosa di buono.",
+          "icona": "👍"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "好人",
+          "pinyin": "hǎorén",
+          "significato": "brava persona",
+          "alla_lettera": "buono + persona",
+          "nota": "Una persona buona.",
+          "scena": [
+            {
+              "emoji": "👵📦",
+              "testo": "Una signora con un pacco pesante."
+            },
+            {
+              "emoji": "🧑🤝👵",
+              "testo": "Qualcuno la aiuta: una brava persona."
+            }
+          ]
+        },
+        {
+          "hanzi": "天天",
+          "pinyin": "tiāntiān",
+          "significato": "ogni giorno",
+          "alla_lettera": "cielo + cielo",
+          "nota": "Raddoppiare vuol dire “ogni”: giorno giorno.",
+          "scena": [
+            {
+              "emoji": "☀️🌙☀️🌙",
+              "testo": "Un giorno, un altro giorno..."
+            },
+            {
+              "emoji": "🪥",
+              "testo": "Ti lavi i denti ogni giorno."
+            }
+          ]
+        },
+        {
+          "hanzi": "人人",
+          "pinyin": "rénrén",
+          "significato": "tutti",
+          "alla_lettera": "persona + persona",
+          "nota": "Persona persona: ognuno.",
+          "scena": [
+            {
+              "emoji": "🧑👩👴👧",
+              "testo": "Tante persone diverse."
+            },
+            {
+              "emoji": "😄😄😄😄",
+              "testo": "Tutti sorridono."
+            }
+          ]
+        }
+      ],
+      "frasi": []
+    },
+    {
+      "n": 6,
+      "titolo": "Il primo saluto",
+      "caratteri": [
+        {
+          "hanzi": "尔",
+          "pinyin": "ěr",
+          "significato": "tu (antico)",
+          "componenti": [],
+          "logica": "Il “tu” del cinese classico. Oggi vive dentro 你.",
+          "icona": "👉"
+        },
+        {
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "significato": "tu",
+          "componenti": [
+            "人",
+            "尔"
+          ],
+          "logica": "Persona + il “tu” antico: tu. 人 a sinistra diventa 亻.",
+          "icona": "🫵"
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "significato": "cavallo",
+          "componenti": [],
+          "logica": "Semplificato da 馬: testa, criniera, zampe. Spesso prestato solo per il suono “ma”.",
+          "icona": "🐴"
+        },
+        {
+          "hanzi": "吗",
+          "pinyin": "ma",
+          "significato": "? (domanda)",
+          "componenti": [
+            "口",
+            "马"
+          ],
+          "logica": "Bocca + suono “ma”: la particella da dire a fine domanda. Stesso trucco di 妈.",
+          "icona": "❔"
+        },
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "significato": "mamma",
+          "componenti": [
+            "女",
+            "马"
+          ],
+          "logica": "女 dà il senso (donna), 马 dà solo il suono “ma”. Circa l’80% dei caratteri funziona così: un pezzo per il senso, uno per il suono.",
+          "icona": "👩‍👦"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "妈妈",
+          "pinyin": "māma",
+          "significato": "mamma",
+          "alla_lettera": "mamma + mamma",
+          "nota": "Il raddoppio affettuoso, come in italiano.",
+          "scena": [
+            {
+              "emoji": "👶😢",
+              "testo": "Il bambino piange..."
+            },
+            {
+              "emoji": "👩‍👦",
+              "testo": "...e chiama la mamma."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "traduzione": "Ciao",
+          "alla_lettera": "tu · bene",
+          "nota": "Il saluto è letteralmente “tu bene”.",
+          "scena": [
+            {
+              "emoji": "🚶 🚶",
+              "testo": "Incontri qualcuno per strada."
+            },
+            {
+              "emoji": "👋🙂",
+              "testo": "Lo saluti: ciao!"
+            }
+          ]
+        },
+        {
+          "hanzi": "你好吗",
+          "pinyin": "nǐ hǎo ma",
+          "traduzione": "Come stai?",
+          "alla_lettera": "tu · bene · ?",
+          "nota": "Aggiungi 吗 in fondo e la frase diventa una domanda sì/no.",
+          "scena": [
+            {
+              "emoji": "👋🙂",
+              "testo": "Saluti un amico..."
+            },
+            {
+              "emoji": "🤔❔",
+              "testo": "...e gli chiedi: come stai?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "titolo": "Io, lui, lei",
+      "caratteri": [
+        {
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "significato": "io",
+          "componenti": [],
+          "logica": "In origine un’arma, un’alabarda dentata. Presa in prestito per il suono: io.",
+          "icona": "🙋"
+        },
+        {
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "significato": "molto",
+          "componenti": [],
+          "logica": "Prestito per il suono. Davanti agli aggettivi spesso fa solo da collante.",
+          "icona": "➕"
+        },
+        {
+          "hanzi": "也",
+          "pinyin": "yě",
+          "significato": "anche",
+          "componenti": [],
+          "logica": "Forma antica incerta. Da solo vuol dire “anche”; lo ritrovi dentro 他 e 她.",
+          "icona": "🔁"
+        },
+        {
+          "hanzi": "他",
+          "pinyin": "tā",
+          "significato": "lui",
+          "componenti": [
+            "人",
+            "也"
+          ],
+          "logica": "Persona + 也: si usa per “lui”. Cambia il pezzo del senso e ottieni “lei”: prova con 女.",
+          "icona": "👨"
+        },
+        {
+          "hanzi": "她",
+          "pinyin": "tā",
+          "significato": "lei",
+          "componenti": [
+            "女",
+            "也"
+          ],
+          "logica": "Stesso suono di 他, ma con 女: lei. Inventato nel Novecento.",
+          "icona": "👩"
+        }
+      ],
+      "parole": [],
+      "frasi": [
+        {
+          "hanzi": "我很好",
+          "pinyin": "wǒ hěn hǎo",
+          "traduzione": "Sto bene",
+          "alla_lettera": "io · molto · bene",
+          "nota": "Con gli aggettivi non si usa 是: ci va 很, che fa da collante.",
+          "scena": [
+            {
+              "emoji": "🤔❔",
+              "testo": "Un amico ti chiede come stai."
+            },
+            {
+              "emoji": "🙋👍",
+              "testo": "Rispondi: sto bene!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "titolo": "Il cuore",
+      "caratteri": [
+        {
+          "hanzi": "心",
+          "pinyin": "xīn",
+          "significato": "cuore, mente",
+          "componenti": [],
+          "logica": "Il cuore con le sue camere. In cinese pensa ed emoziona.",
+          "icona": "❤️"
+        },
+        {
+          "hanzi": "爱",
+          "pinyin": "ài",
+          "significato": "amare",
+          "componenti": [],
+          "logica": "Il vecchio 愛 aveva un cuore 心 al centro. La semplificazione l’ha tolto.",
+          "icona": "💕"
+        },
+        {
+          "hanzi": "中",
+          "pinyin": "zhōng",
+          "significato": "centro, mezzo",
+          "componenti": [],
+          "logica": "Un’asta che trafigge un bersaglio nel mezzo.",
+          "icona": "🎯"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "小心",
+          "pinyin": "xiǎoxīn",
+          "significato": "attenzione!",
+          "alla_lettera": "piccolo + cuore",
+          "nota": "Fai il cuore piccolo: concentrati.",
+          "scena": [
+            {
+              "emoji": "🚶🍌",
+              "testo": "Stai camminando, c'è una buccia di banana..."
+            },
+            {
+              "emoji": "⚠️✋",
+              "testo": "Attenzione!"
+            }
+          ]
+        },
+        {
+          "hanzi": "中心",
+          "pinyin": "zhōngxīn",
+          "significato": "centro (città)",
+          "alla_lettera": "centro + cuore",
+          "nota": "Il cuore nel mezzo.",
+          "scena": [
+            {
+              "emoji": "🗺️",
+              "testo": "La mappa della città."
+            },
+            {
+              "emoji": "🏙️🎯",
+              "testo": "Il centro, nel mezzo."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "我爱你",
+          "pinyin": "wǒ ài nǐ",
+          "traduzione": "Ti amo",
+          "alla_lettera": "io · amare · tu",
+          "nota": "Soggetto, verbo, oggetto, come in italiano. Letteralmente “io amo tu”.",
+          "scena": [
+            {
+              "emoji": "🧑 👩",
+              "testo": "Due persone si guardano."
+            },
+            {
+              "emoji": "🧑💕👩",
+              "testo": "Ti amo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "titolo": "Essere e non",
+      "caratteri": [
+        {
+          "hanzi": "田",
+          "pinyin": "tián",
+          "significato": "campo",
+          "componenti": [],
+          "logica": "Un campo diviso in quattro appezzamenti.",
+          "icona": "🌾"
+        },
+        {
+          "hanzi": "力",
+          "pinyin": "lì",
+          "significato": "forza",
+          "componenti": [],
+          "logica": "In origine un aratro: lo strumento che richiede forza.",
+          "icona": "💪"
+        },
+        {
+          "hanzi": "男",
+          "pinyin": "nán",
+          "significato": "maschio",
+          "componenti": [
+            "田",
+            "力"
+          ],
+          "logica": "La forza nei campi: il lavoro dell’uomo nella Cina antica.",
+          "icona": "👨‍🌾"
+        },
+        {
+          "hanzi": "是",
+          "pinyin": "shì",
+          "significato": "essere",
+          "componenti": [],
+          "logica": "Sole 日 sopra un piede che va dritto: ciò che è giusto, che è così. Quindi “essere”.",
+          "icona": "✅"
+        },
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "significato": "non",
+          "componenti": [],
+          "logica": "Disegno antico discusso. È la negazione di base: si impara così.",
+          "icona": "🚫"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "男人",
+          "pinyin": "nánrén",
+          "significato": "uomo",
+          "alla_lettera": "maschio + persona",
+          "nota": "Persona maschio.",
+          "scena": [
+            {
+              "emoji": "🧔",
+              "testo": "Un signore con la barba."
+            },
+            {
+              "emoji": "👨",
+              "testo": "Un uomo."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "她是我妈妈",
+          "pinyin": "tā shì wǒ māma",
+          "traduzione": "Lei è mia madre",
+          "alla_lettera": "lei · essere · io · mamma",
+          "nota": "Per la famiglia basta mettere il pronome davanti: 我妈妈 = mia mamma.",
+          "scena": [
+            {
+              "emoji": "🧒📸",
+              "testo": "Mostri una foto a un amico..."
+            },
+            {
+              "emoji": "👉👩",
+              "testo": "...lei è mia madre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "titolo": "Fuoco e acqua",
+      "caratteri": [
+        {
+          "hanzi": "火",
+          "pinyin": "huǒ",
+          "significato": "fuoco",
+          "componenti": [],
+          "logica": "Una fiamma con due scintille ai lati.",
+          "icona": "🔥"
+        },
+        {
+          "hanzi": "炎",
+          "pinyin": "yán",
+          "significato": "ardente",
+          "componenti": [
+            "火",
+            "火"
+          ],
+          "logica": "Fuoco sopra fuoco.",
+          "icona": "🔥🔥"
+        },
+        {
+          "hanzi": "车",
+          "pinyin": "chē",
+          "significato": "veicolo",
+          "componenti": [],
+          "logica": "Un carro visto dall’alto: asse e ruote. Semplificato da 車.",
+          "icona": "🚗"
+        },
+        {
+          "hanzi": "山",
+          "pinyin": "shān",
+          "significato": "montagna",
+          "componenti": [],
+          "logica": "Tre picchi, il centrale più alto.",
+          "icona": "⛰️"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "significato": "acqua",
+          "componenti": [],
+          "logica": "Una corrente centrale con spruzzi. A sinistra diventa 氵.",
+          "icona": "💧"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "火车",
+          "pinyin": "huǒchē",
+          "significato": "treno",
+          "alla_lettera": "fuoco + veicolo",
+          "nota": "Veicolo di fuoco: i primi treni andavano a carbone.",
+          "scena": [
+            {
+              "emoji": "🛤️",
+              "testo": "I binari."
+            },
+            {
+              "emoji": "🚂💨",
+              "testo": "Arriva il treno, sbuffando fumo."
+            }
+          ]
+        },
+        {
+          "hanzi": "火山",
+          "pinyin": "huǒshān",
+          "significato": "vulcano",
+          "alla_lettera": "fuoco + montagna",
+          "nota": "La montagna di fuoco.",
+          "scena": [
+            {
+              "emoji": "⛰️",
+              "testo": "Una montagna tranquilla..."
+            },
+            {
+              "emoji": "🌋",
+              "testo": "...che erutta fuoco: un vulcano."
+            }
+          ]
+        },
+        {
+          "hanzi": "山水",
+          "pinyin": "shānshuǐ",
+          "significato": "paesaggio",
+          "alla_lettera": "montagna + acqua",
+          "nota": "Monti e acque: è anche il nome della pittura di paesaggio.",
+          "scena": [
+            {
+              "emoji": "⛰️💧",
+              "testo": "Montagne e un fiume."
+            },
+            {
+              "emoji": "🏞️🖌️",
+              "testo": "Un pittore dipinge il paesaggio."
+            }
+          ]
+        },
+        {
+          "hanzi": "马车",
+          "pinyin": "mǎchē",
+          "significato": "carrozza",
+          "alla_lettera": "cavallo + veicolo",
+          "nota": "Il veicolo a cavalli.",
+          "scena": [
+            {
+              "emoji": "🐴",
+              "testo": "Un cavallo..."
+            },
+            {
+              "emoji": "🐴🛒",
+              "testo": "...che tira una carrozza."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "小心火车",
+          "pinyin": "xiǎoxīn huǒchē",
+          "traduzione": "Attento al treno!",
+          "alla_lettera": "attenzione · treno",
+          "nota": "小心 + la cosa da cui guardarsi.",
+          "scena": [
+            {
+              "emoji": "🚶🛤️",
+              "testo": "Stai per attraversare i binari..."
+            },
+            {
+              "emoji": "🚂⚠️",
+              "testo": "Attento al treno!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "titolo": "La casa",
+      "caratteri": [
+        {
+          "hanzi": "宀",
+          "pinyin": "mián",
+          "significato": "tetto",
+          "componenti": [],
+          "logica": "Un tetto con il comignolo. Esiste solo come componente.",
+          "icona": "🛖"
+        },
+        {
+          "hanzi": "豕",
+          "pinyin": "shǐ",
+          "significato": "maiale",
+          "componenti": [],
+          "logica": "Un maiale messo in piedi: testa, pancia, zampe, coda.",
+          "icona": "🐖"
+        },
+        {
+          "hanzi": "家",
+          "pinyin": "jiā",
+          "significato": "casa, famiglia",
+          "componenti": [
+            "宀",
+            "豕"
+          ],
+          "logica": "Un maiale sotto il tetto: la casa contadina, con gli animali.",
+          "icona": "🏡"
+        },
+        {
+          "hanzi": "安",
+          "pinyin": "ān",
+          "significato": "pace",
+          "componenti": [
+            "宀",
+            "女"
+          ],
+          "logica": "Una donna sotto un tetto: la casa è tranquilla.",
+          "icona": "🕊️"
+        },
+        {
+          "hanzi": "们",
+          "pinyin": "men",
+          "significato": "(plurale)",
+          "componenti": [
+            "人",
+            "门"
+          ],
+          "logica": "Persona + suono “men”: rende plurali i pronomi. Trucco fonetico: 门 dà solo il suono.",
+          "icona": "👨‍👩‍👧"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "安心",
+          "pinyin": "ānxīn",
+          "significato": "sereno",
+          "alla_lettera": "pace + cuore",
+          "nota": "Il cuore in pace.",
+          "scena": [
+            {
+              "emoji": "😟📱",
+              "testo": "Aspetti notizie, preoccupato."
+            },
+            {
+              "emoji": "📱✅😌",
+              "testo": "Arriva il messaggio: sei sereno."
+            }
+          ]
+        },
+        {
+          "hanzi": "我们",
+          "pinyin": "wǒmen",
+          "significato": "noi",
+          "alla_lettera": "io + (plurale)",
+          "nota": "Io + plurale.",
+          "scena": [
+            {
+              "emoji": "🙋",
+              "testo": "Io..."
+            },
+            {
+              "emoji": "🙋👫",
+              "testo": "...e i miei amici: noi."
+            }
+          ]
+        },
+        {
+          "hanzi": "你们",
+          "pinyin": "nǐmen",
+          "significato": "voi",
+          "alla_lettera": "tu + (plurale)",
+          "nota": "Tu + plurale.",
+          "scena": [
+            {
+              "emoji": "🫵",
+              "testo": "Tu..."
+            },
+            {
+              "emoji": "🫵👫",
+              "testo": "...e i tuoi amici: voi."
+            }
+          ]
+        },
+        {
+          "hanzi": "他们",
+          "pinyin": "tāmen",
+          "significato": "loro",
+          "alla_lettera": "lui + (plurale)",
+          "nota": "Lui + plurale.",
+          "scena": [
+            {
+              "emoji": "👨",
+              "testo": "Lui..."
+            },
+            {
+              "emoji": "👨👫",
+              "testo": "...e gli altri là: loro."
+            }
+          ]
+        }
+      ],
+      "frasi": []
+    },
+    {
+      "n": 12,
+      "titolo": "Andare e venire",
+      "caratteri": [
+        {
+          "hanzi": "去",
+          "pinyin": "qù",
+          "significato": "andare",
+          "componenti": [],
+          "logica": "In origine una persona 大 che esce da un’apertura 口: andarsene.",
+          "icona": "🚶➡️"
+        },
+        {
+          "hanzi": "来",
+          "pinyin": "lái",
+          "significato": "venire",
+          "componenti": [],
+          "logica": "In origine una pianta di grano. Presa in prestito per il suono “lái”.",
+          "icona": "⬅️🚶"
+        },
+        {
+          "hanzi": "了",
+          "pinyin": "le",
+          "significato": "fatto, finito",
+          "componenti": [],
+          "logica": "Come 子 senza braccia: qualcosa di concluso. Segna l’azione compiuta.",
+          "icona": "✔️"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "回家",
+          "pinyin": "huíjiā",
+          "significato": "tornare a casa",
+          "alla_lettera": "tornare + casa",
+          "nota": "Tornare + casa, senza preposizioni.",
+          "scena": [
+            {
+              "emoji": "🏢🕔",
+              "testo": "Finisce il lavoro."
+            },
+            {
+              "emoji": "🚶🏡",
+              "testo": "Torni a casa."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "他不去",
+          "pinyin": "tā bù qù",
+          "traduzione": "Lui non va",
+          "alla_lettera": "lui · non · andare",
+          "nota": "不 va subito prima del verbo.",
+          "scena": [
+            {
+              "emoji": "🎉🚪",
+              "testo": "C'è una festa."
+            },
+            {
+              "emoji": "👨🙅",
+              "testo": "Lui non va."
+            }
+          ]
+        },
+        {
+          "hanzi": "他也去",
+          "pinyin": "tā yě qù",
+          "traduzione": "Anche lui va",
+          "alla_lettera": "lui · anche · andare",
+          "nota": "也 sta sempre prima del verbo, mai in fondo.",
+          "scena": [
+            {
+              "emoji": "🙋➡️🎉",
+              "testo": "Io vado alla festa..."
+            },
+            {
+              "emoji": "👨➡️🎉",
+              "testo": "...anche lui va."
+            }
+          ]
+        },
+        {
+          "hanzi": "我明天来",
+          "pinyin": "wǒ míngtiān lái",
+          "traduzione": "Vengo domani",
+          "alla_lettera": "io · domani · venire",
+          "nota": "Non c’è il futuro: dici quando, e il tempo va prima del verbo.",
+          "scena": [
+            {
+              "emoji": "📞",
+              "testo": "Un amico ti chiama: vieni?"
+            },
+            {
+              "emoji": "🌅🙋",
+              "testo": "Vengo domani."
+            }
+          ]
+        },
+        {
+          "hanzi": "我们回家",
+          "pinyin": "wǒmen huí jiā",
+          "traduzione": "Torniamo a casa",
+          "alla_lettera": "noi · tornare · casa",
+          "nota": "Nessuna preposizione: “noi tornare casa”.",
+          "scena": [
+            {
+              "emoji": "🌇👫",
+              "testo": "È sera, siamo fuori."
+            },
+            {
+              "emoji": "👫🏡",
+              "testo": "Torniamo a casa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "titolo": "Il paese",
+      "caratteri": [
+        {
+          "hanzi": "囗",
+          "pinyin": "wéi",
+          "significato": "recinto",
+          "componenti": [],
+          "logica": "Un perimetro chiuso. Esiste solo come componente.",
+          "icona": "⬜"
+        },
+        {
+          "hanzi": "玉",
+          "pinyin": "yù",
+          "significato": "giada",
+          "componenti": [],
+          "logica": "Pezzi di giada infilati su un filo. La cosa preziosa.",
+          "icona": "💎"
+        },
+        {
+          "hanzi": "国",
+          "pinyin": "guó",
+          "significato": "paese",
+          "componenti": [
+            "囗",
+            "玉"
+          ],
+          "logica": "Un tesoro dentro i confini.",
+          "icona": "🗺️"
+        },
+        {
+          "hanzi": "囚",
+          "pinyin": "qiú",
+          "significato": "prigioniero",
+          "componenti": [
+            "囗",
+            "人"
+          ],
+          "logica": "Una persona chiusa in un recinto.",
+          "icona": "⛓️"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "中国",
+          "pinyin": "Zhōngguó",
+          "significato": "Cina",
+          "alla_lettera": "centro + paese",
+          "nota": "Il paese di mezzo: per gli antichi, il centro del mondo.",
+          "scena": [
+            {
+              "emoji": "🌏",
+              "testo": "La mappa dell'Asia."
+            },
+            {
+              "emoji": "🎯🏯",
+              "testo": "Il paese di mezzo: la Cina."
+            }
+          ]
+        },
+        {
+          "hanzi": "中国人",
+          "pinyin": "Zhōngguó rén",
+          "significato": "cinese (persona)",
+          "alla_lettera": "centro + paese + persona",
+          "nota": "Persona del paese di mezzo. Stesso schema per ogni nazionalità.",
+          "scena": [
+            {
+              "emoji": "🏯",
+              "testo": "La Cina."
+            },
+            {
+              "emoji": "🧑🏯",
+              "testo": "Una persona cinese."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "他是中国人",
+          "pinyin": "tā shì Zhōngguó rén",
+          "traduzione": "Lui è cinese",
+          "alla_lettera": "lui · essere · cinese",
+          "nota": "是 non si coniuga mai: vale per io, tu, loro.",
+          "scena": [
+            {
+              "emoji": "👨🙂",
+              "testo": "Ti presentano un ragazzo."
+            },
+            {
+              "emoji": "👨🏯",
+              "testo": "Lui è cinese."
+            }
+          ]
+        },
+        {
+          "hanzi": "我们明天去中国",
+          "pinyin": "wǒmen míngtiān qù Zhōngguó",
+          "traduzione": "Domani andiamo in Cina",
+          "alla_lettera": "noi · domani · andare · Cina",
+          "nota": "Il tempo prima del verbo; il luogo dopo 去 senza “in”.",
+          "scena": [
+            {
+              "emoji": "🧳🧳",
+              "testo": "Valigie pronte."
+            },
+            {
+              "emoji": "🌅✈️🏯",
+              "testo": "Domani andiamo in Cina."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "titolo": "Mani e occhi",
+      "caratteri": [
+        {
+          "hanzi": "手",
+          "pinyin": "shǒu",
+          "significato": "mano",
+          "componenti": [],
+          "logica": "Cinque dita stilizzate. Dentro altri caratteri si schiaccia (龵, ナ) o diventa 扌.",
+          "icona": "✋"
+        },
+        {
+          "hanzi": "目",
+          "pinyin": "mù",
+          "significato": "occhio",
+          "componenti": [],
+          "logica": "Un occhio ruotato in verticale.",
+          "icona": "👁️"
+        },
+        {
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "significato": "guardare",
+          "componenti": [
+            "手",
+            "目"
+          ],
+          "logica": "Una mano sopra gli occhi, a fare ombra per guardare lontano. Qui 手 si schiaccia nella forma 龵.",
+          "icona": "👀"
+        },
+        {
+          "hanzi": "乞",
+          "pinyin": "qǐ",
+          "significato": "implorare, chiedere",
+          "componenti": [],
+          "logica": "Imparentato con 气, il respiro: chiedere, mendicare.",
+          "icona": "🙏"
+        },
+        {
+          "hanzi": "吃",
+          "pinyin": "chī",
+          "significato": "mangiare",
+          "componenti": [
+            "口",
+            "乞"
+          ],
+          "logica": "Bocca + chiedere: la bocca che vuole cibo.",
+          "icona": "🍜"
+        },
+        {
+          "hanzi": "有",
+          "pinyin": "yǒu",
+          "significato": "avere",
+          "componenti": [
+            "手",
+            "月"
+          ],
+          "logica": "Una mano che tiene un pezzo di carne: possedere. Qui la mano è ナ e 月 vale “carne”.",
+          "icona": "🤲"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "好看",
+          "pinyin": "hǎokàn",
+          "significato": "bello",
+          "alla_lettera": "buono + guardare",
+          "nota": "Buono da guardare.",
+          "scena": [
+            {
+              "emoji": "🌸",
+              "testo": "Un fiore."
+            },
+            {
+              "emoji": "😍",
+              "testo": "Bello da guardare."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "我吃了",
+          "pinyin": "wǒ chī le",
+          "traduzione": "Ho mangiato",
+          "alla_lettera": "io · mangiare · fatto",
+          "nota": "了 dice che l’azione è compiuta. Il verbo resta identico.",
+          "scena": [
+            {
+              "emoji": "🍜",
+              "testo": "Un piatto di noodles..."
+            },
+            {
+              "emoji": "🥣😋",
+              "testo": "...vuoto. Ho mangiato."
+            }
+          ]
+        },
+        {
+          "hanzi": "她很好看",
+          "pinyin": "tā hěn hǎokàn",
+          "traduzione": "Lei è molto bella",
+          "alla_lettera": "lei · molto · bello",
+          "nota": "Ancora 很 al posto di 是 davanti all’aggettivo.",
+          "scena": [
+            {
+              "emoji": "👩",
+              "testo": "Una ragazza..."
+            },
+            {
+              "emoji": "👩✨",
+              "testo": "...molto bella."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "titolo": "Macchine e parole",
+      "caratteri": [
+        {
+          "hanzi": "电",
+          "pinyin": "diàn",
+          "significato": "elettricità",
+          "componenti": [],
+          "logica": "Un fulmine che scende dalle nuvole.",
+          "icona": "⚡"
+        },
+        {
+          "hanzi": "几",
+          "pinyin": "jǐ",
+          "significato": "tavolino",
+          "componenti": [],
+          "logica": "Un tavolino basso. Dentro altri caratteri suggerisce un congegno.",
+          "icona": "🪑"
+        },
+        {
+          "hanzi": "机",
+          "pinyin": "jī",
+          "significato": "macchina",
+          "componenti": [
+            "木",
+            "几"
+          ],
+          "logica": "Legno + congegno: un meccanismo. Oggi compare in tutte le macchine.",
+          "icona": "⚙️"
+        },
+        {
+          "hanzi": "飞",
+          "pinyin": "fēi",
+          "significato": "volare",
+          "componenti": [],
+          "logica": "Le ali di un uccello in volo, semplificate da 飛.",
+          "icona": "🕊️"
+        },
+        {
+          "hanzi": "开",
+          "pinyin": "kāi",
+          "significato": "aprire",
+          "componenti": [],
+          "logica": "Due mani che sollevano la sbarra della porta. Il vecchio 開 aveva anche la porta 门 intorno.",
+          "icona": "🔓"
+        },
+        {
+          "hanzi": "言",
+          "pinyin": "yán",
+          "significato": "parola",
+          "componenti": [],
+          "logica": "Una bocca 口 con linee di suono sopra. A sinistra, semplificato, diventa 讠.",
+          "icona": "💬"
+        },
+        {
+          "hanzi": "舌",
+          "pinyin": "shé",
+          "significato": "lingua",
+          "componenti": [],
+          "logica": "Una lingua che esce dalla bocca 口.",
+          "icona": "👅"
+        },
+        {
+          "hanzi": "话",
+          "pinyin": "huà",
+          "significato": "discorso",
+          "componenti": [
+            "言",
+            "舌"
+          ],
+          "logica": "Parola + lingua: parlare, il discorso. 言 a sinistra diventa 讠.",
+          "icona": "🗣️"
+        },
+        {
+          "hanzi": "信",
+          "pinyin": "xìn",
+          "significato": "fiducia",
+          "componenti": [
+            "人",
+            "言"
+          ],
+          "logica": "La parola di una persona: ci credi. Qui 人 diventa 亻.",
+          "icona": "🤝"
+        }
+      ],
+      "parole": [
+        {
+          "hanzi": "电车",
+          "pinyin": "diànchē",
+          "significato": "tram",
+          "alla_lettera": "elettricità + veicolo",
+          "nota": "Il veicolo elettrico.",
+          "scena": [
+            {
+              "emoji": "⚡🔌",
+              "testo": "Fili elettrici sopra la strada."
+            },
+            {
+              "emoji": "🚋",
+              "testo": "Passa il tram."
+            }
+          ]
+        },
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "significato": "telefono",
+          "alla_lettera": "elettricità + discorso",
+          "nota": "Il discorso elettrico.",
+          "scena": [
+            {
+              "emoji": "📞🔔",
+              "testo": "Squilla..."
+            },
+            {
+              "emoji": "☎️🗣️",
+              "testo": "...il telefono."
+            }
+          ]
+        },
+        {
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "significato": "cellulare",
+          "alla_lettera": "mano + macchina",
+          "nota": "La macchina da mano.",
+          "scena": [
+            {
+              "emoji": "✋",
+              "testo": "Nella mano..."
+            },
+            {
+              "emoji": "📱",
+              "testo": "...il cellulare."
+            }
+          ]
+        },
+        {
+          "hanzi": "飞机",
+          "pinyin": "fēijī",
+          "significato": "aereo",
+          "alla_lettera": "volare + macchina",
+          "nota": "La macchina che vola.",
+          "scena": [
+            {
+              "emoji": "🛫",
+              "testo": "Decolla..."
+            },
+            {
+              "emoji": "✈️☁️",
+              "testo": "...l'aereo."
+            }
+          ]
+        },
+        {
+          "hanzi": "开心",
+          "pinyin": "kāixīn",
+          "significato": "felice",
+          "alla_lettera": "aprire + cuore",
+          "nota": "Il cuore aperto.",
+          "scena": [
+            {
+              "emoji": "🎁",
+              "testo": "Ricevi un regalo."
+            },
+            {
+              "emoji": "😄",
+              "testo": "Sei felice."
+            }
+          ]
+        },
+        {
+          "hanzi": "开门",
+          "pinyin": "kāimén",
+          "significato": "aprire la porta",
+          "alla_lettera": "aprire + porta",
+          "nota": "Aprire + porta.",
+          "scena": [
+            {
+              "emoji": "🔔",
+              "testo": "Suonano al campanello."
+            },
+            {
+              "emoji": "🚪➡️",
+              "testo": "Apro la porta."
+            }
+          ]
+        }
+      ],
+      "frasi": [
+        {
+          "hanzi": "我有手机",
+          "pinyin": "wǒ yǒu shǒujī",
+          "traduzione": "Ho un cellulare",
+          "alla_lettera": "io · avere · cellulare",
+          "nota": "Niente articoli: il contesto basta.",
+          "scena": [
+            {
+              "emoji": "❔📱",
+              "testo": "Ti chiedono se hai un telefono."
+            },
+            {
+              "emoji": "🙋📱",
+              "testo": "Ho un cellulare."
+            }
+          ]
+        },
+        {
+          "hanzi": "妈妈开门",
+          "pinyin": "māma kāi mén",
+          "traduzione": "Mamma, apri la porta",
+          "alla_lettera": "mamma · aprire · porta",
+          "nota": "Prima chi chiami, poi l’azione. Nessun imperativo da coniugare.",
+          "scena": [
+            {
+              "emoji": "🔔🧒",
+              "testo": "Il bambino è fuori e suona."
+            },
+            {
+              "emoji": "👩🚪",
+              "testo": "Mamma, apri la porta!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
