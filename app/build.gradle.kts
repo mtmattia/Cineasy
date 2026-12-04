@@ -12,11 +12,27 @@ android {
         applicationId = "com.cineasy.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // La CI passa -Pvcode=<numero build>: ogni release ha un numero più alto e Android la accetta come aggiornamento.
+        val vcode = (project.findProperty("vcode") as String?)?.toIntOrNull() ?: 1
+        versionCode = vcode
+        versionName = "0.1.$vcode"
+    }
+    // Firma fissa per gli aggiornamenti: la CI passa il keystore dai secrets (KEYSTORE_FILE, KEYSTORE_PASSWORD).
+    val ksFile = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        if (ksFile != null) create("fixed") {
+            storeFile = file(ksFile)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "cineasy"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
     }
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            // Senza keystore la release resta firmata con la chiave di debug (installabile, ma non aggiornabile).
+            signingConfig = signingConfigs.findByName("fixed") ?: signingConfigs.getByName("debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

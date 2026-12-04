@@ -98,4 +98,12 @@ class Progress(ctx: Context) {
 
     fun best(game: String): Int = p.getInt("best:$game", 0)
     fun setBest(game: String, v: Int) { if (v > best(game)) p.edit().putInt("best:$game", v).apply() }
+
+    // --- Aggiornamenti ---
+    var autoUpdate: Boolean
+        get() = p.getBoolean("autoUpdate", true)
+        set(v) { p.edit().putBoolean("autoUpdate", v).apply(); version++ }
+    var lastUpdateCheck: Long
+        get() = p.getLong("lastUpdateCheck", 0)
+        set(v) { p.edit().putLong("lastUpdateCheck", v).apply() }
 }

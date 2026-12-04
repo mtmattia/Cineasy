@@ -60,6 +60,8 @@ fun App() {
     val course = remember { CourseRepo.load(ctx) }
     val voice = remember { ChineseVoice(ctx) }
     val progress = remember { Progress(ctx) }
+    val updater = remember { Updater(ctx, progress) }
+    LaunchedEffect(Unit) { updater.autoCheck() }
     DisposableEffect(Unit) { onDispose { voice.shutdown() } }
     // Schermate: "home", "lesson:N", "session", "tones", "games", "test"
     var route by rememberSaveable { mutableStateOf("home") }
@@ -82,7 +84,7 @@ fun App() {
                     r == "tones" -> ToneScreen(voice, progress, home)
                     r == "games" -> GamesScreen(course, voice, progress, home)
                     r == "test" -> TestScreen(course, voice, progress, home)
-                    else -> Home(course, voice, progress) { route = it }
+                    else -> Home(course, voice, progress, updater) { route = it }
                 }
             }
         }
@@ -102,7 +104,7 @@ private fun routeLabel(r: String, course: Course, progress: Progress): Pair<Stri
 }
 
 @Composable
-fun Home(course: Course, voice: ChineseVoice, progress: Progress, go: (String) -> Unit) {
+fun Home(course: Course, voice: ChineseVoice, progress: Progress, updater: Updater, go: (String) -> Unit) {
     val ctx = LocalContext.current
     val ver = progress.version
     val today = progress.today()
@@ -125,6 +127,7 @@ fun Home(course: Course, voice: ChineseVoice, progress: Progress, go: (String) -
                 Text("Cinese a mattoni", fontSize = 20.sp, color = Ancient.Ink)
             }
         }
+        item { UpdateCard(updater, progress) }
         resume?.let { (r, label) ->
             item {
                 SoftCard(Modifier.fillMaxWidth().clickable { go(r) }, color = Ancient.Mist) {
