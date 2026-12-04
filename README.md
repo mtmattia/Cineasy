@@ -20,9 +20,15 @@ Audio e riconoscimento usano i servizi del telefono (sintesi vocale Google con v
 - `scripts/build_course.py` — genera `corso.json` e controlla la regola "solo caratteri già visti".
 - `app/` — app Android (Kotlin + Jetpack Compose).
 
-## Scaricare l'APK
+## Scaricare e aggiornare l'APK
 
-Ogni push compila l'APK su GitHub Actions: tab **Actions** → ultima esecuzione → artifact `cineasy-debug-apk`.
+- Ogni push su `main` compila l'app e pubblica una **release** con `cineasy.apk`: apri [Releases](https://github.com/mtmattia/Cineasy/releases/latest) dal telefono e tocca il file.
+- Dall'app: in home la scheda **Aggiornamenti · 更新** controlla la release più recente (all'avvio, al massimo ogni 6 ore, se l'opzione *Automatico* è attiva) e permette di scaricarla e installarla. Android non consente l'installazione silenziosa: l'ultimo passo è un tocco su *Installa*.
+- Alla prima installazione Android chiede di consentire "installa app sconosciute" a Cinese a mattoni.
+
+### Firma dell'APK
+
+Gli aggiornamenti vengono accettati solo se l'APK è firmato sempre con la stessa chiave. La chiave **non sta nel repo**: la CI la legge dai secrets `KEYSTORE_BASE64` e `KEYSTORE_PASSWORD`. Senza, la release viene pubblicata ma firmata con una chiave di debug diversa a ogni build, quindi non si aggiorna sopra la precedente.
 
 ## Modificare il corso
 
