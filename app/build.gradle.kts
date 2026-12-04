@@ -17,21 +17,21 @@ android {
         versionCode = vcode
         versionName = "0.1.$vcode"
     }
-    // Firma fissa per gli aggiornamenti: la CI passa il keystore dai secrets (KEYSTORE_FILE, KEYSTORE_PASSWORD).
-    val ksFile = System.getenv("KEYSTORE_FILE")
+    // Firma fissa per gli aggiornamenti. Chiave volutamente pubblica nel repo (scelta di Mattia, app personale):
+    // serve a far riconoscere gli aggiornamenti, non a proteggere dall'abuso. La CI può sostituirla con KEYSTORE_FILE.
     signingConfigs {
-        if (ksFile != null) create("fixed") {
-            storeFile = file(ksFile)
-            storePassword = System.getenv("KEYSTORE_PASSWORD")
+        create("fixed") {
+            storeFile = file(System.getenv("KEYSTORE_FILE") ?: "cineasy.keystore")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "cineasy-app"
             keyAlias = "cineasy"
-            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            keyPassword = System.getenv("KEYSTORE_PASSWORD") ?: "cineasy-app"
         }
     }
     buildTypes {
+        debug { signingConfig = signingConfigs.getByName("fixed") }
         release {
             isMinifyEnabled = false
-            // Senza keystore la release resta firmata con la chiave di debug (installabile, ma non aggiornabile).
-            signingConfig = signingConfigs.findByName("fixed") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("fixed")
         }
     }
     compileOptions {

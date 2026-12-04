@@ -28,7 +28,7 @@ Audio e riconoscimento usano i servizi del telefono (sintesi vocale Google con v
 
 ### Firma dell'APK
 
-Gli aggiornamenti vengono accettati solo se l'APK è firmato sempre con la stessa chiave. La chiave **non sta nel repo**: la CI la legge dai secrets `KEYSTORE_BASE64` e `KEYSTORE_PASSWORD`. Senza, la release viene pubblicata ma firmata con una chiave di debug diversa a ogni build, quindi non si aggiorna sopra la precedente.
+Gli aggiornamenti vengono accettati solo se l'APK è firmato sempre con la stessa chiave. `app/cineasy.keystore` è **volutamente nel repo** (password in `app/build.gradle.kts`): il repo è pubblico e l'app personale, quindi la firma serve a far riconoscere gli aggiornamenti, non a proteggere dall'abuso. Se un giorno l'app va su un negozio, genera una chiave privata e passala alla CI con `KEYSTORE_FILE` e `KEYSTORE_PASSWORD`.
 
 ## Modificare il corso
 
