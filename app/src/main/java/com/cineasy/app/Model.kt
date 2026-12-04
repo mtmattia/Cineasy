@@ -54,6 +54,19 @@ fun Lesson.sceneEntries(): List<Entry> = entries().filter { it.scene.isNotEmpty(
 /** Tutte le voci in ordine di corso: è l'ordine in cui arrivano le novità. */
 fun Course.allEntries(): List<Entry> = lezioni.flatMap { it.entries() }.distinctBy { it.hanzi }
 
+/** Voci su cui allenarsi: quelle già imparate, o le prime lezioni se sono ancora poche. */
+fun Course.practicePool(learned: Set<String>): List<Entry> {
+    val all = allEntries()
+    val known = all.filter { it.hanzi in learned }
+    if (known.size >= 8) return known
+    val upTo = maxOf(2, known.maxOfOrNull { it.lesson } ?: 0)
+    return all.filter { it.lesson <= upTo }
+}
+
+/** Lezione più avanzata toccata finora (almeno 2). */
+fun Course.reachedLesson(learned: Set<String>): Int =
+    maxOf(2, allEntries().filter { it.hanzi in learned }.maxOfOrNull { it.lesson } ?: 0)
+
 object CourseRepo {
     private val json = Json { ignoreUnknownKeys = true }
     @Volatile private var cache: Course? = null

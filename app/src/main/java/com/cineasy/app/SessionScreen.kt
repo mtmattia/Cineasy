@@ -44,20 +44,23 @@ private const val SESSION_MS = 10 * 60_000L
 fun SessionScreen(course: Course, voice: ChineseVoice, progress: Progress, back: () -> Unit) {
     val all = remember { course.allEntries() }
     val byHanzi = remember { all.associateBy { it.hanzi } }
+    // Se oggi avevi lasciato la sessione a metà, riparte da lì.
+    val saved = remember { progress.loadSession() }
     val queue = remember {
         mutableStateListOf<Pair<String, Boolean>>().apply {
-            addAll(Srs.plan(all.map { it.hanzi }, progress.cards(), progress.today()))
+            addAll(saved?.second ?: Srs.plan(all.map { it.hanzi }, progress.cards(), progress.today()))
+            removeAll { it.first !in byHanzi }
         }
     }
     val retried = remember { mutableSetOf<String>() }
     val startedAt = remember { System.currentTimeMillis() }
-    var pos by remember { mutableIntStateOf(0) }
+    var pos by remember { mutableIntStateOf(saved?.first ?: 0) }
     var right by remember { mutableIntStateOf(0) }
     var asked by remember { mutableIntStateOf(0) }
     var over by remember { mutableStateOf(false) }
     val finished = over || pos >= queue.size
 
-    LaunchedEffect(finished) { if (finished) progress.finishDay() }
+    LaunchedEffect(finished) { if (finished) { progress.finishDay(); progress.clearSession() } }
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -91,12 +94,14 @@ fun SessionScreen(course: Course, voice: ChineseVoice, progress: Progress, back:
                             asked++
                             if (correct) right++
                             progress.put(h, Srs.review(old, correct, today))
+                            progress.record(Skill.ASCOLTO, correct)
                             // Sbagliata: torna una volta in fondo alla sessione.
                             if (!correct && retried.add(h)) queue.add(h to false)
                         }
                     }
                     if (System.currentTimeMillis() - startedAt > SESSION_MS) over = true
                     pos++
+                    progress.saveSession(pos, queue)
                 }
             }
         }

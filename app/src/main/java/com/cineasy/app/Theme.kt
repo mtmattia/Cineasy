@@ -19,6 +19,11 @@ object Ancient {
     val Ochre = Color(0xFFC8923A)     // 赭石 ocra imperiale
     val Indigo = Color(0xFF34506B)    // 靛青 indaco
     val Mist = Color(0xFFE7DCC6)
+
+    // Colori per i grafici: stessa famiglia, più saturi (palette validata per daltonismo)
+    val ChartMain = Color(0xFFC0392B)
+    val ChartScritto = Color(0xFF2F64A0)
+    val ChartOrale = Color(0xFF2E8F6B)
 }
 
 private val scheme = lightColorScheme(

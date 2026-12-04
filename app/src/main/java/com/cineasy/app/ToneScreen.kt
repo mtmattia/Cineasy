@@ -116,7 +116,7 @@ fun ToneGlyph(tone: Int, size: Dp = 56.dp, color: Color = Ancient.Cinnabar, user
 }
 
 @Composable
-fun ToneScreen(voice: ChineseVoice, back: () -> Unit) {
+fun ToneScreen(voice: ChineseVoice, progress: Progress, back: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -135,7 +135,7 @@ fun ToneScreen(voice: ChineseVoice, back: () -> Unit) {
             }
         }
         AnimatedContent(tab, transitionSpec = { fadeIn(tween(350)) togetherWith fadeOut(tween(250)) }, label = "tones") {
-            if (it == 0) ListenTones(voice) else SayTone(voice)
+            if (it == 0) ListenTones(voice, progress) else SayTone(voice, progress)
         }
     }
 }
@@ -144,7 +144,7 @@ private fun randomTarget() = SETS.random() to (1..4).random()
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ListenTones(voice: ChineseVoice) {
+private fun ListenTones(voice: ChineseVoice, progress: Progress) {
     var q by remember { mutableStateOf(randomTarget()) }
     var chosen by remember(q) { mutableStateOf<Int?>(null) }
     var score by remember { mutableIntStateOf(0) }
@@ -171,6 +171,7 @@ private fun ListenTones(voice: ChineseVoice) {
                 }
                 SoftCard(Modifier.width(150.dp).clickable(enabled = chosen == null) {
                     chosen = t; total++; if (t == tone) score++
+                    progress.record(Skill.ASCOLTO, t == tone)
                 }, color = bg) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(markTone(set.first, t), fontSize = 30.sp, color = Ancient.Ink)
@@ -213,7 +214,7 @@ private suspend fun record(ms: Int = 1600, sr: Int = 16000): ShortArray = withCo
 }
 
 @Composable
-private fun SayTone(voice: ChineseVoice) {
+private fun SayTone(voice: ChineseVoice, progress: Progress) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var q by remember { mutableStateOf(randomTarget()) }
@@ -228,7 +229,9 @@ private fun SayTone(voice: ChineseVoice) {
         scope.launch {
             val pcm = record()
             val s = withContext(Dispatchers.Default) { Pitch.shape(Pitch.contour(pcm)) }
-            shape = s; got = Pitch.classify(s); busy = false
+            val g = Pitch.classify(s)
+            shape = s; got = g; busy = false
+            if (g != Pitch.NONE) progress.record(Skill.PARLATO, g == q.second)
         }
     }
     val perm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->

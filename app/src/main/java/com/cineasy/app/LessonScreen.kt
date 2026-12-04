@@ -58,8 +58,9 @@ import kotlinx.coroutines.delay
 private val tabs = listOf("Caratteri" to "汉字", "Parole" to "词语", "Ascolto" to "听力", "Parlato" to "口语")
 
 @Composable
-fun LessonScreen(lesson: Lesson, course: Course, voice: ChineseVoice, back: () -> Unit) {
-    var tab by rememberSaveable(lesson.n) { mutableIntStateOf(0) }
+fun LessonScreen(lesson: Lesson, course: Course, voice: ChineseVoice, progress: Progress, back: () -> Unit) {
+    var tab by rememberSaveable(lesson.n) { mutableIntStateOf(progress.tab(lesson.n)) }
+    LaunchedEffect(tab) { progress.setTab(lesson.n, tab) }
     var scene by remember { mutableStateOf<Entry?>(null) }
 
     Column(Modifier.fillMaxSize()) {
@@ -90,8 +91,8 @@ fun LessonScreen(lesson: Lesson, course: Course, voice: ChineseVoice, back: () -
             when (t) {
                 0 -> CharsTab(lesson, voice)
                 1 -> WordsTab(lesson, voice) { scene = it }
-                2 -> ListenTab(lesson, course, voice)
-                else -> SpeakTab(lesson, voice)
+                2 -> ListenTab(lesson, course, voice, progress)
+                else -> SpeakTab(lesson, voice, progress)
             }
         }
     }
@@ -178,7 +179,7 @@ private fun newQuestion(lesson: Lesson, course: Course): Question {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ListenTab(lesson: Lesson, course: Course, voice: ChineseVoice) {
+private fun ListenTab(lesson: Lesson, course: Course, voice: ChineseVoice, progress: Progress) {
     var q by remember(lesson.n) { mutableStateOf(newQuestion(lesson, course)) }
     var chosen by remember(q) { mutableStateOf<Entry?>(null) }
     var score by remember(lesson.n) { mutableIntStateOf(0) }
@@ -205,6 +206,7 @@ private fun ListenTab(lesson: Lesson, course: Course, voice: ChineseVoice) {
                 val bg by animateColorAsState(target, tween(400), label = "opt")
                 SoftCard(Modifier.width(150.dp).clickable(enabled = chosen == null) {
                     chosen = o; total++; if (o == q.target) score++
+                    progress.record(Skill.ASCOLTO, o == q.target)
                 }, color = bg) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(o.emoji, fontSize = 34.sp)
@@ -224,7 +226,7 @@ private fun ListenTab(lesson: Lesson, course: Course, voice: ChineseVoice) {
 }
 
 @Composable
-private fun SpeakTab(lesson: Lesson, voice: ChineseVoice) {
+private fun SpeakTab(lesson: Lesson, voice: ChineseVoice, progress: Progress) {
     val targets = remember(lesson.n) { lesson.sceneEntries().ifEmpty { lesson.entries() }.shuffled() }
     var idx by remember(lesson.n) { mutableIntStateOf(0) }
     val e = targets[idx % targets.size]
@@ -232,8 +234,11 @@ private fun SpeakTab(lesson: Lesson, voice: ChineseVoice) {
     var heard by remember(e) { mutableStateOf<List<String>?>(null) }
     var error by remember(e) { mutableStateOf<String?>(null) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        if (r.resultCode == Activity.RESULT_OK)
-            heard = r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS).orEmpty()
+        if (r.resultCode == Activity.RESULT_OK) {
+            val h = r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS).orEmpty()
+            heard = h
+            progress.record(Skill.PARLATO, Match.check(h, e.hanzi) == Match.Result.OK)
+        }
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
