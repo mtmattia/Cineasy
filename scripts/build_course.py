@@ -78,8 +78,20 @@ def check(lessons):
 
 def attach_scenes(lessons, errors):
     data = json.loads(SCENE.read_text(encoding="utf-8"))
+    seen, items = set(), []
     for L in lessons:
         for c in L["caratteri"]:
+            seen.add(c["hanzi"])
+        items += [(it["hanzi"], it["pinyin"], it.get("significato") or it["traduzione"])
+                  for it in L["parole"] + L["frasi"]]
+        for c in L["caratteri"]:
+            ex = next((i for i in items if c["hanzi"] in i[0]), None)
+            if ex is None and c["hanzi"] in data.get("esempi", {}):
+                ex = tuple(data["esempi"][c["hanzi"]])
+                bad = [h for h in HAN.findall(ex[0]) if h not in seen]
+                if bad:
+                    errors.append(f"L{L['n']} esempio {ex[0]} per {c['hanzi']}: {''.join(bad)} non ancora visti")
+            c["esempio"] = {"hanzi": ex[0], "pinyin": ex[1], "significato": ex[2]} if ex else None
             c["icona"] = data["icone"].get(c["hanzi"], "")
             if not c["icona"]:
                 errors.append(f"L{L['n']} {c['hanzi']}: manca l'icona in scene.json")

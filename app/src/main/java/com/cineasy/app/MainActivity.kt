@@ -58,28 +58,39 @@ fun App() {
     val ctx = LocalContext.current
     val course = remember { CourseRepo.load(ctx) }
     val voice = remember { ChineseVoice(ctx) }
+    val progress = remember { Progress(ctx) }
     DisposableEffect(Unit) { onDispose { voice.shutdown() } }
-    var lessonN by rememberSaveable { mutableStateOf<Int?>(null) }
-    BackHandler(enabled = lessonN != null) { lessonN = null }
+    // Schermate: "home", "lesson:N", "session", "tones"
+    var route by rememberSaveable { mutableStateOf("home") }
+    BackHandler(enabled = route != "home") { route = "home" }
 
     Surface(Modifier.fillMaxSize(), color = Ancient.Rice) {
         Box(Modifier.safeDrawingPadding()) {
             AnimatedContent(
-                targetState = lessonN,
+                targetState = route,
                 transitionSpec = { fadeIn(tween(450)) togetherWith fadeOut(tween(300)) },
                 label = "screen",
-            ) { n ->
-                val lesson = course.lezioni.firstOrNull { it.n == n }
-                if (lesson == null) Home(course, voice) { lessonN = it }
-                else LessonScreen(lesson, course, voice) { lessonN = null }
+            ) { r ->
+                val home = { route = "home" }
+                val lesson = course.lezioni.firstOrNull { "lesson:${it.n}" == r }
+                when {
+                    lesson != null -> LessonScreen(lesson, course, voice, home)
+                    r == "session" -> SessionScreen(course, voice, progress, home)
+                    r == "tones" -> ToneScreen(voice, home)
+                    else -> Home(course, voice, progress) { route = it }
+                }
             }
         }
     }
 }
 
 @Composable
-fun Home(course: Course, voice: ChineseVoice, open: (Int) -> Unit) {
+fun Home(course: Course, voice: ChineseVoice, progress: Progress, go: (String) -> Unit) {
     val ctx = LocalContext.current
+    val today = progress.today()
+    val cards = remember(progress.version) { progress.cards() }
+    val due = cards.count { it.value.due <= today }
+    val learned = cards.size
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
@@ -90,6 +101,24 @@ fun Home(course: Course, voice: ChineseVoice, open: (Int) -> Unit) {
                 Text("汉字积木", fontSize = 40.sp, color = Ancient.Cinnabar, fontWeight = FontWeight.Bold)
                 Text("Cinese a mattoni", fontSize = 20.sp, color = Ancient.Ink)
                 Text("Poche cose per volta: prima il perché, poi ascolta e ripeti.", fontSize = 14.sp, color = Ancient.InkSoft)
+            }
+        }
+        item {
+            SoftCard(Modifier.fillMaxWidth(), color = Ancient.Paper) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Oggi · 今天", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Ancient.Cinnabar)
+                        Text("🔥 ${progress.streak()} giorni di fila · 连续${progress.streak()}天", fontSize = 16.sp)
+                        Text("Da ripassare · 复习: $due   ·   Imparate · 学会: $learned", fontSize = 14.sp, color = Ancient.InkSoft)
+                        if (progress.doneToday()) Text("Sessione di oggi fatta ✔ · 今天完成了", fontSize = 14.sp, color = Ancient.Jade)
+                    }
+                    Text("🏮", fontSize = 40.sp)
+                }
+                Spacer(Modifier.size(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BiButton("Sessione 10 min", "十分钟练习") { go("session") }
+                    BiButton("Toni", "声调", container = Ancient.Jade) { go("tones") }
+                }
             }
         }
         if (voice.state == ChineseVoice.State.MISSING) item {
@@ -106,7 +135,7 @@ fun Home(course: Course, voice: ChineseVoice, open: (Int) -> Unit) {
             }
         }
         items(course.lezioni, key = { it.n }) { l ->
-            SoftCard(Modifier.fillMaxWidth().clickable { open(l.n) }) {
+            SoftCard(Modifier.fillMaxWidth().clickable { go("lesson:${l.n}") }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         Modifier.size(52.dp).background(Ancient.Cinnabar, CircleShape),

@@ -7,9 +7,12 @@ import kotlinx.serialization.json.Json
 
 @Serializable data class Frame(val emoji: String, val testo: String)
 
+@Serializable data class Example(val hanzi: String, val pinyin: String, val significato: String)
+
 @Serializable data class Hanzi(
     val hanzi: String, val pinyin: String, val significato: String,
     val componenti: List<String> = emptyList(), val logica: String = "", val icona: String = "",
+    val esempio: Example? = null,
 )
 
 @Serializable data class Word(
@@ -37,15 +40,19 @@ import kotlinx.serialization.json.Json
 data class Entry(
     val hanzi: String, val pinyin: String, val meaning: String,
     val emoji: String, val scene: List<Frame>, val lesson: Int,
+    val logic: String = "", val example: Example? = null,
 )
 
 fun Lesson.entries(): List<Entry> =
-    caratteri.map { Entry(it.hanzi, it.pinyin, it.significato, it.icona, emptyList(), n) } +
+    caratteri.map { Entry(it.hanzi, it.pinyin, it.significato, it.icona, emptyList(), n, it.logica, it.esempio) } +
         parole.map { Entry(it.hanzi, it.pinyin, it.significato, it.scena.lastOrNull()?.emoji ?: "", it.scena, n) } +
         frasi.map { Entry(it.hanzi, it.pinyin, it.traduzione, it.scena.lastOrNull()?.emoji ?: "", it.scena, n) }
 
 /** Parole e frasi: le voci con una scena, adatte al parlato. */
 fun Lesson.sceneEntries(): List<Entry> = entries().filter { it.scene.isNotEmpty() }
+
+/** Tutte le voci in ordine di corso: è l'ordine in cui arrivano le novità. */
+fun Course.allEntries(): List<Entry> = lezioni.flatMap { it.entries() }.distinctBy { it.hanzi }
 
 object CourseRepo {
     private val json = Json { ignoreUnknownKeys = true }

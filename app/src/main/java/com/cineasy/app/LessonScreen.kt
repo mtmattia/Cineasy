@@ -40,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -115,6 +116,7 @@ private fun CharsTab(lesson: Lesson, voice: ChineseVoice) {
                 }
                 Spacer(Modifier.size(6.dp))
                 Text(c.logica, fontSize = 15.sp, color = Ancient.InkSoft)
+                c.esempio?.let { ex -> ExampleLine(ex, voice) }
                 Spacer(Modifier.size(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BiButton("Ascolta", "听") { voice.speak(c.hanzi) }
@@ -133,63 +135,32 @@ private fun WordsTab(lesson: Lesson, voice: ChineseVoice, showScene: (Entry) -> 
             Modifier.padding(24.dp), color = Ancient.InkSoft)
         return
     }
+    // Prima si guarda e si ascolta la scena, poi compaiono carattere e pinyin.
+    val watched = remember(lesson.n) { mutableStateListOf<String>() }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(items, key = { it.hanzi }) { e ->
             SoftCard(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(e.hanzi, fontSize = 34.sp)
-                        Text(e.pinyin, fontSize = 18.sp, color = Ancient.Cinnabar)
+                        if (e.hanzi in watched) {
+                            Text(e.hanzi, fontSize = 34.sp)
+                            Text(e.pinyin, fontSize = 18.sp, color = Ancient.Cinnabar)
+                        } else {
+                            Text("Prima guarda e ascolta", fontSize = 16.sp, color = Ancient.InkSoft)
+                            Text("先看，先听", fontSize = 14.sp, color = Ancient.InkSoft)
+                        }
                         Text(e.meaning, fontSize = 16.sp)
                     }
                     Text(e.emoji, fontSize = 34.sp)
                 }
                 Spacer(Modifier.size(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BiButton("Guarda la scena", "看场景", container = Ancient.Jade) { showScene(e) }
+                    BiButton("Guarda la scena", "看场景", container = Ancient.Jade) {
+                        if (e.hanzi !in watched) watched.add(e.hanzi)
+                        showScene(e)
+                    }
                     BiOutlined("Ascolta", "听") { voice.speak(e.hanzi) }
                 }
-            }
-        }
-    }
-}
-
-/** Mini-storia: i quadri scorrono da soli, alla fine si sente la battuta in cinese. */
-@Composable
-fun SceneDialog(e: Entry, voice: ChineseVoice, close: () -> Unit) {
-    var run by remember { mutableIntStateOf(0) }
-    var step by remember { mutableIntStateOf(0) }
-    LaunchedEffect(e, run) {
-        step = 0
-        while (step < e.scene.size) { delay(2200); step++ }
-        voice.speak(e.hanzi)
-    }
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        SoftCard(Modifier.fillMaxWidth().padding(20.dp)) {
-            AnimatedContent(
-                targetState = step,
-                transitionSpec = { (fadeIn(tween(500)) + scaleIn(tween(500), 0.9f)) togetherWith fadeOut(tween(300)) },
-                label = "scene",
-            ) { s ->
-                Column(Modifier.fillMaxWidth().heightIn(min = 220.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center) {
-                    if (s < e.scene.size) {
-                        Text(e.scene[s].emoji, fontSize = 72.sp)
-                        Spacer(Modifier.size(12.dp))
-                        Text(e.scene[s].testo, fontSize = 19.sp, textAlign = TextAlign.Center)
-                    } else {
-                        Text(e.emoji, fontSize = 44.sp)
-                        Text(e.hanzi, fontSize = 52.sp, color = Ancient.Cinnabar)
-                        Text(e.pinyin, fontSize = 22.sp)
-                        Text(e.meaning, fontSize = 17.sp, color = Ancient.InkSoft)
-                    }
-                }
-            }
-            Spacer(Modifier.size(12.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-                BiButton("Rivedi", "再看", container = Ancient.Jade) { run++ }
-                BiButton("Ascolta", "听") { voice.speak(e.hanzi) }
-                BiOutlined("Chiudi", "关闭", onClick = close)
             }
         }
     }
@@ -307,6 +278,24 @@ private fun SpeakTab(lesson: Lesson, voice: ChineseVoice) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BiOutlined("Ascolta", "听") { voice.speak(e.hanzi) }
             BiButton("Avanti", "下一个", container = Ancient.Indigo) { idx++ }
+        }
+    }
+}
+
+@Composable
+fun ExampleLine(ex: Example, voice: ChineseVoice) {
+    Spacer(Modifier.size(8.dp))
+    SoftCard(Modifier.fillMaxWidth().clickable { voice.speak(ex.hanzi) }, color = Ancient.Mist) {
+        Text("In una parola · 在词语里", fontSize = 12.sp, color = Ancient.InkSoft)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(ex.hanzi, fontSize = 24.sp, color = Ancient.Indigo)
+            Spacer(Modifier.width(10.dp))
+            Column {
+                Text(ex.pinyin, fontSize = 15.sp, color = Ancient.Cinnabar)
+                Text(ex.significato, fontSize = 14.sp)
+            }
+            Spacer(Modifier.weight(1f))
+            Text("🔊", fontSize = 20.sp)
         }
     }
 }

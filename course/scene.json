@@ -1,68 +1,666 @@
 {
-  "_info": "Scene semplificate: ogni parola/frase è una mini-storia di 2-3 quadri (emoji + didascalia). L'ultimo quadro fa sentire la battuta in cinese. 'icone' = un'emoji per carattere, usata nelle schede e nei quiz.",
+  "_info": "Scene semplificate: ogni parola/frase è una mini-storia di 2-3 quadri (emoji + didascalia). L'ultimo quadro fa sentire la battuta in cinese. 'icone' = un'emoji per carattere, usata nelle schede e nei quiz. 'esempi' = parola o frase d'esempio per i caratteri che nel corso non compaiono in nessuna parola/frase (solo caratteri già visti).",
   "icone": {
-    "人": "🧍", "大": "🙆", "小": "🐜", "天": "🌤️", "从": "🚶🚶", "众": "👥",
-    "日": "☀️", "月": "🌙", "明": "💡",
-    "木": "🌳", "林": "🌳🌳", "森": "🌲🌲🌲", "休": "😌🌳", "尖": "🔺",
-    "口": "👄", "门": "🚪", "问": "❓", "回": "🔄", "闪": "⚡",
-    "女": "👩", "子": "👶", "好": "👍",
-    "尔": "👉", "你": "🫵", "马": "🐴", "吗": "❔", "妈": "👩‍👦",
-    "我": "🙋", "很": "➕", "也": "🔁", "他": "👨", "她": "👩",
-    "心": "❤️", "爱": "💕", "中": "🎯",
-    "田": "🌾", "力": "💪", "男": "👨‍🌾", "是": "✅", "不": "🚫",
-    "火": "🔥", "炎": "🔥🔥", "车": "🚗", "山": "⛰️", "水": "💧",
-    "宀": "🛖", "豕": "🐖", "家": "🏡", "安": "🕊️", "们": "👨‍👩‍👧",
-    "去": "🚶➡️", "来": "⬅️🚶", "了": "✔️",
-    "囗": "⬜", "玉": "💎", "国": "🗺️", "囚": "⛓️",
-    "手": "✋", "目": "👁️", "看": "👀", "乞": "🙏", "吃": "🍜", "有": "🤲",
-    "电": "⚡", "几": "🪑", "机": "⚙️", "飞": "🕊️", "开": "🔓", "言": "💬", "舌": "👅", "话": "🗣️", "信": "🤝"
+    "人": "🧍",
+    "大": "🙆",
+    "小": "🐜",
+    "天": "🌤️",
+    "从": "🚶🚶",
+    "众": "👥",
+    "日": "☀️",
+    "月": "🌙",
+    "明": "💡",
+    "木": "🌳",
+    "林": "🌳🌳",
+    "森": "🌲🌲🌲",
+    "休": "😌🌳",
+    "尖": "🔺",
+    "口": "👄",
+    "门": "🚪",
+    "问": "❓",
+    "回": "🔄",
+    "闪": "⚡",
+    "女": "👩",
+    "子": "👶",
+    "好": "👍",
+    "尔": "👉",
+    "你": "🫵",
+    "马": "🐴",
+    "吗": "❔",
+    "妈": "👩‍👦",
+    "我": "🙋",
+    "很": "➕",
+    "也": "🔁",
+    "他": "👨",
+    "她": "👩",
+    "心": "❤️",
+    "爱": "💕",
+    "中": "🎯",
+    "田": "🌾",
+    "力": "💪",
+    "男": "👨‍🌾",
+    "是": "✅",
+    "不": "🚫",
+    "火": "🔥",
+    "炎": "🔥🔥",
+    "车": "🚗",
+    "山": "⛰️",
+    "水": "💧",
+    "宀": "🛖",
+    "豕": "🐖",
+    "家": "🏡",
+    "安": "🕊️",
+    "们": "👨‍👩‍👧",
+    "去": "🚶➡️",
+    "来": "⬅️🚶",
+    "了": "✔️",
+    "囗": "⬜",
+    "玉": "💎",
+    "国": "🗺️",
+    "囚": "⛓️",
+    "手": "✋",
+    "目": "👁️",
+    "看": "👀",
+    "乞": "🙏",
+    "吃": "🍜",
+    "有": "🤲",
+    "电": "⚡",
+    "几": "🪑",
+    "机": "⚙️",
+    "飞": "🕊️",
+    "开": "🔓",
+    "言": "💬",
+    "舌": "👅",
+    "话": "🗣️",
+    "信": "🤝"
   },
   "scene": {
-    "大人": [["👶🧒", "Un bambino guarda in su..."], ["🧑‍🦳", "...verso una persona grande."]],
-    "明天": [["🌙😴", "Oggi è finito, si dorme."], ["🌅", "Domattina sorge il sole: è domani."]],
-    "人口": [["🏘️", "Un villaggio."], ["👄👄👄👄", "Si contano le bocche da sfamare."]],
-    "门口": [["🚶", "Arrivi a casa..."], ["🚪🧍", "...e ti fermi all'ingresso."]],
-    "大门": [["🏰", "Un grande palazzo."], ["🚪🚪", "Ha un portone enorme."]],
-    "好人": [["👵📦", "Una signora con un pacco pesante."], ["🧑🤝👵", "Qualcuno la aiuta: una brava persona."]],
-    "天天": [["☀️🌙☀️🌙", "Un giorno, un altro giorno..."], ["🪥", "Ti lavi i denti ogni giorno."]],
-    "人人": [["🧑👩👴👧", "Tante persone diverse."], ["😄😄😄😄", "Tutti sorridono."]],
-    "妈妈": [["👶😢", "Il bambino piange..."], ["👩‍👦", "...e chiama la mamma."]],
-    "你好": [["🚶 🚶", "Incontri qualcuno per strada."], ["👋🙂", "Lo saluti: ciao!"]],
-    "你好吗": [["👋🙂", "Saluti un amico..."], ["🤔❔", "...e gli chiedi: come stai?"]],
-    "我很好": [["🤔❔", "Un amico ti chiede come stai."], ["🙋👍", "Rispondi: sto bene!"]],
-    "小心": [["🚶🍌", "Stai camminando, c'è una buccia di banana..."], ["⚠️✋", "Attenzione!"]],
-    "中心": [["🗺️", "La mappa della città."], ["🏙️🎯", "Il centro, nel mezzo."]],
-    "我爱你": [["🧑 👩", "Due persone si guardano."], ["🧑💕👩", "Ti amo."]],
-    "男人": [["🧔", "Un signore con la barba."], ["👨", "Un uomo."]],
-    "她是我妈妈": [["🧒📸", "Mostri una foto a un amico..."], ["👉👩", "...lei è mia madre."]],
-    "火车": [["🛤️", "I binari."], ["🚂💨", "Arriva il treno, sbuffando fumo."]],
-    "火山": [["⛰️", "Una montagna tranquilla..."], ["🌋", "...che erutta fuoco: un vulcano."]],
-    "山水": [["⛰️💧", "Montagne e un fiume."], ["🏞️🖌️", "Un pittore dipinge il paesaggio."]],
-    "马车": [["🐴", "Un cavallo..."], ["🐴🛒", "...che tira una carrozza."]],
-    "小心火车": [["🚶🛤️", "Stai per attraversare i binari..."], ["🚂⚠️", "Attento al treno!"]],
-    "安心": [["😟📱", "Aspetti notizie, preoccupato."], ["📱✅😌", "Arriva il messaggio: sei sereno."]],
-    "我们": [["🙋", "Io..."], ["🙋👫", "...e i miei amici: noi."]],
-    "你们": [["🫵", "Tu..."], ["🫵👫", "...e i tuoi amici: voi."]],
-    "他们": [["👨", "Lui..."], ["👨👫", "...e gli altri là: loro."]],
-    "回家": [["🏢🕔", "Finisce il lavoro."], ["🚶🏡", "Torni a casa."]],
-    "他不去": [["🎉🚪", "C'è una festa."], ["👨🙅", "Lui non va."]],
-    "他也去": [["🙋➡️🎉", "Io vado alla festa..."], ["👨➡️🎉", "...anche lui va."]],
-    "我明天来": [["📞", "Un amico ti chiama: vieni?"], ["🌅🙋", "Vengo domani."]],
-    "我们回家": [["🌇👫", "È sera, siamo fuori."], ["👫🏡", "Torniamo a casa."]],
-    "中国": [["🌏", "La mappa dell'Asia."], ["🎯🏯", "Il paese di mezzo: la Cina."]],
-    "中国人": [["🏯", "La Cina."], ["🧑🏯", "Una persona cinese."]],
-    "他是中国人": [["👨🙂", "Ti presentano un ragazzo."], ["👨🏯", "Lui è cinese."]],
-    "我们明天去中国": [["🧳🧳", "Valigie pronte."], ["🌅✈️🏯", "Domani andiamo in Cina."]],
-    "好看": [["🌸", "Un fiore."], ["😍", "Bello da guardare."]],
-    "我吃了": [["🍜", "Un piatto di noodles..."], ["🥣😋", "...vuoto. Ho mangiato."]],
-    "她很好看": [["👩", "Una ragazza..."], ["👩✨", "...molto bella."]],
-    "电车": [["⚡🔌", "Fili elettrici sopra la strada."], ["🚋", "Passa il tram."]],
-    "电话": [["📞🔔", "Squilla..."], ["☎️🗣️", "...il telefono."]],
-    "手机": [["✋", "Nella mano..."], ["📱", "...il cellulare."]],
-    "飞机": [["🛫", "Decolla..."], ["✈️☁️", "...l'aereo."]],
-    "开心": [["🎁", "Ricevi un regalo."], ["😄", "Sei felice."]],
-    "开门": [["🔔", "Suonano al campanello."], ["🚪➡️", "Apro la porta."]],
-    "我有手机": [["❔📱", "Ti chiedono se hai un telefono."], ["🙋📱", "Ho un cellulare."]],
-    "妈妈开门": [["🔔🧒", "Il bambino è fuori e suona."], ["👩🚪", "Mamma, apri la porta!"]]
+    "大人": [
+      [
+        "👶🧒",
+        "Un bambino guarda in su..."
+      ],
+      [
+        "🧑‍🦳",
+        "...verso una persona grande."
+      ]
+    ],
+    "明天": [
+      [
+        "🌙😴",
+        "Oggi è finito, si dorme."
+      ],
+      [
+        "🌅",
+        "Domattina sorge il sole: è domani."
+      ]
+    ],
+    "人口": [
+      [
+        "🏘️",
+        "Un villaggio."
+      ],
+      [
+        "👄👄👄👄",
+        "Si contano le bocche da sfamare."
+      ]
+    ],
+    "门口": [
+      [
+        "🚶",
+        "Arrivi a casa..."
+      ],
+      [
+        "🚪🧍",
+        "...e ti fermi all'ingresso."
+      ]
+    ],
+    "大门": [
+      [
+        "🏰",
+        "Un grande palazzo."
+      ],
+      [
+        "🚪🚪",
+        "Ha un portone enorme."
+      ]
+    ],
+    "好人": [
+      [
+        "👵📦",
+        "Una signora con un pacco pesante."
+      ],
+      [
+        "🧑🤝👵",
+        "Qualcuno la aiuta: una brava persona."
+      ]
+    ],
+    "天天": [
+      [
+        "☀️🌙☀️🌙",
+        "Un giorno, un altro giorno..."
+      ],
+      [
+        "🪥",
+        "Ti lavi i denti ogni giorno."
+      ]
+    ],
+    "人人": [
+      [
+        "🧑👩👴👧",
+        "Tante persone diverse."
+      ],
+      [
+        "😄😄😄😄",
+        "Tutti sorridono."
+      ]
+    ],
+    "妈妈": [
+      [
+        "👶😢",
+        "Il bambino piange..."
+      ],
+      [
+        "👩‍👦",
+        "...e chiama la mamma."
+      ]
+    ],
+    "你好": [
+      [
+        "🚶 🚶",
+        "Incontri qualcuno per strada."
+      ],
+      [
+        "👋🙂",
+        "Lo saluti: ciao!"
+      ]
+    ],
+    "你好吗": [
+      [
+        "👋🙂",
+        "Saluti un amico..."
+      ],
+      [
+        "🤔❔",
+        "...e gli chiedi: come stai?"
+      ]
+    ],
+    "我很好": [
+      [
+        "🤔❔",
+        "Un amico ti chiede come stai."
+      ],
+      [
+        "🙋👍",
+        "Rispondi: sto bene!"
+      ]
+    ],
+    "小心": [
+      [
+        "🚶🍌",
+        "Stai camminando, c'è una buccia di banana..."
+      ],
+      [
+        "⚠️✋",
+        "Attenzione!"
+      ]
+    ],
+    "中心": [
+      [
+        "🗺️",
+        "La mappa della città."
+      ],
+      [
+        "🏙️🎯",
+        "Il centro, nel mezzo."
+      ]
+    ],
+    "我爱你": [
+      [
+        "🧑 👩",
+        "Due persone si guardano."
+      ],
+      [
+        "🧑💕👩",
+        "Ti amo."
+      ]
+    ],
+    "男人": [
+      [
+        "🧔",
+        "Un signore con la barba."
+      ],
+      [
+        "👨",
+        "Un uomo."
+      ]
+    ],
+    "她是我妈妈": [
+      [
+        "🧒📸",
+        "Mostri una foto a un amico..."
+      ],
+      [
+        "👉👩",
+        "...lei è mia madre."
+      ]
+    ],
+    "火车": [
+      [
+        "🛤️",
+        "I binari."
+      ],
+      [
+        "🚂💨",
+        "Arriva il treno, sbuffando fumo."
+      ]
+    ],
+    "火山": [
+      [
+        "⛰️",
+        "Una montagna tranquilla..."
+      ],
+      [
+        "🌋",
+        "...che erutta fuoco: un vulcano."
+      ]
+    ],
+    "山水": [
+      [
+        "⛰️💧",
+        "Montagne e un fiume."
+      ],
+      [
+        "🏞️🖌️",
+        "Un pittore dipinge il paesaggio."
+      ]
+    ],
+    "马车": [
+      [
+        "🐴",
+        "Un cavallo..."
+      ],
+      [
+        "🐴🛒",
+        "...che tira una carrozza."
+      ]
+    ],
+    "小心火车": [
+      [
+        "🚶🛤️",
+        "Stai per attraversare i binari..."
+      ],
+      [
+        "🚂⚠️",
+        "Attento al treno!"
+      ]
+    ],
+    "安心": [
+      [
+        "😟📱",
+        "Aspetti notizie, preoccupato."
+      ],
+      [
+        "📱✅😌",
+        "Arriva il messaggio: sei sereno."
+      ]
+    ],
+    "我们": [
+      [
+        "🙋",
+        "Io..."
+      ],
+      [
+        "🙋👫",
+        "...e i miei amici: noi."
+      ]
+    ],
+    "你们": [
+      [
+        "🫵",
+        "Tu..."
+      ],
+      [
+        "🫵👫",
+        "...e i tuoi amici: voi."
+      ]
+    ],
+    "他们": [
+      [
+        "👨",
+        "Lui..."
+      ],
+      [
+        "👨👫",
+        "...e gli altri là: loro."
+      ]
+    ],
+    "回家": [
+      [
+        "🏢🕔",
+        "Finisce il lavoro."
+      ],
+      [
+        "🚶🏡",
+        "Torni a casa."
+      ]
+    ],
+    "他不去": [
+      [
+        "🎉🚪",
+        "C'è una festa."
+      ],
+      [
+        "👨🙅",
+        "Lui non va."
+      ]
+    ],
+    "他也去": [
+      [
+        "🙋➡️🎉",
+        "Io vado alla festa..."
+      ],
+      [
+        "👨➡️🎉",
+        "...anche lui va."
+      ]
+    ],
+    "我明天来": [
+      [
+        "📞",
+        "Un amico ti chiama: vieni?"
+      ],
+      [
+        "🌅🙋",
+        "Vengo domani."
+      ]
+    ],
+    "我们回家": [
+      [
+        "🌇👫",
+        "È sera, siamo fuori."
+      ],
+      [
+        "👫🏡",
+        "Torniamo a casa."
+      ]
+    ],
+    "中国": [
+      [
+        "🌏",
+        "La mappa dell'Asia."
+      ],
+      [
+        "🎯🏯",
+        "Il paese di mezzo: la Cina."
+      ]
+    ],
+    "中国人": [
+      [
+        "🏯",
+        "La Cina."
+      ],
+      [
+        "🧑🏯",
+        "Una persona cinese."
+      ]
+    ],
+    "他是中国人": [
+      [
+        "👨🙂",
+        "Ti presentano un ragazzo."
+      ],
+      [
+        "👨🏯",
+        "Lui è cinese."
+      ]
+    ],
+    "我们明天去中国": [
+      [
+        "🧳🧳",
+        "Valigie pronte."
+      ],
+      [
+        "🌅✈️🏯",
+        "Domani andiamo in Cina."
+      ]
+    ],
+    "好看": [
+      [
+        "🌸",
+        "Un fiore."
+      ],
+      [
+        "😍",
+        "Bello da guardare."
+      ]
+    ],
+    "我吃了": [
+      [
+        "🍜",
+        "Un piatto di noodles..."
+      ],
+      [
+        "🥣😋",
+        "...vuoto. Ho mangiato."
+      ]
+    ],
+    "她很好看": [
+      [
+        "👩",
+        "Una ragazza..."
+      ],
+      [
+        "👩✨",
+        "...molto bella."
+      ]
+    ],
+    "电车": [
+      [
+        "⚡🔌",
+        "Fili elettrici sopra la strada."
+      ],
+      [
+        "🚋",
+        "Passa il tram."
+      ]
+    ],
+    "电话": [
+      [
+        "📞🔔",
+        "Squilla..."
+      ],
+      [
+        "☎️🗣️",
+        "...il telefono."
+      ]
+    ],
+    "手机": [
+      [
+        "✋",
+        "Nella mano..."
+      ],
+      [
+        "📱",
+        "...il cellulare."
+      ]
+    ],
+    "飞机": [
+      [
+        "🛫",
+        "Decolla..."
+      ],
+      [
+        "✈️☁️",
+        "...l'aereo."
+      ]
+    ],
+    "开心": [
+      [
+        "🎁",
+        "Ricevi un regalo."
+      ],
+      [
+        "😄",
+        "Sei felice."
+      ]
+    ],
+    "开门": [
+      [
+        "🔔",
+        "Suonano al campanello."
+      ],
+      [
+        "🚪➡️",
+        "Apro la porta."
+      ]
+    ],
+    "我有手机": [
+      [
+        "❔📱",
+        "Ti chiedono se hai un telefono."
+      ],
+      [
+        "🙋📱",
+        "Ho un cellulare."
+      ]
+    ],
+    "妈妈开门": [
+      [
+        "🔔🧒",
+        "Il bambino è fuori e suona."
+      ],
+      [
+        "👩🚪",
+        "Mamma, apri la porta!"
+      ]
+    ]
+  },
+  "esempi": {
+    "小": [
+      "大小",
+      "dàxiǎo",
+      "taglia, misura"
+    ],
+    "众": [
+      "大众",
+      "dàzhòng",
+      "il pubblico, la gente"
+    ],
+    "日": [
+      "明日",
+      "míngrì",
+      "domani (formale)"
+    ],
+    "月": [
+      "明月",
+      "míngyuè",
+      "luna splendente"
+    ],
+    "木": [
+      "林木",
+      "línmù",
+      "gli alberi del bosco"
+    ],
+    "林": [
+      "森林",
+      "sēnlín",
+      "foresta"
+    ],
+    "森": [
+      "森林",
+      "sēnlín",
+      "foresta"
+    ],
+    "问": [
+      "问人",
+      "wèn rén",
+      "chiedere a qualcuno"
+    ],
+    "闪": [
+      "闪人",
+      "shǎn rén",
+      "svignarsela (colloquiale)"
+    ],
+    "女": [
+      "女人",
+      "nǚrén",
+      "donna"
+    ],
+    "子": [
+      "天子",
+      "tiānzǐ",
+      "figlio del Cielo: l'imperatore"
+    ],
+    "马": [
+      "木马",
+      "mùmǎ",
+      "cavallo di legno, cavallo a dondolo"
+    ],
+    "也": [
+      "我也很好",
+      "wǒ yě hěn hǎo",
+      "anch'io sto bene"
+    ],
+    "他": [
+      "他好吗",
+      "tā hǎo ma",
+      "lui sta bene?"
+    ],
+    "她": [
+      "她很好",
+      "tā hěn hǎo",
+      "lei sta bene"
+    ],
+    "田": [
+      "心田",
+      "xīntián",
+      "l'animo (il campo del cuore)"
+    ],
+    "力": [
+      "人力",
+      "rénlì",
+      "forza lavoro"
+    ],
+    "不": [
+      "不好",
+      "bù hǎo",
+      "non va bene"
+    ],
+    "了": [
+      "好了",
+      "hǎo le",
+      "fatto! / ok, basta"
+    ],
+    "手": [
+      "手心",
+      "shǒuxīn",
+      "il palmo della mano"
+    ],
+    "有": [
+      "有人",
+      "yǒu rén",
+      "c'è qualcuno"
+    ],
+    "几": [
+      "几天",
+      "jǐ tiān",
+      "quanti giorni? / qualche giorno"
+    ],
+    "舌": [
+      "口舌",
+      "kǒushé",
+      "chiacchiere, battibecchi"
+    ],
+    "信": [
+      "信心",
+      "xìnxīn",
+      "fiducia in sé"
+    ],
+    "家": [
+      "大家",
+      "dàjiā",
+      "tutti quanti"
+    ]
   }
 }
