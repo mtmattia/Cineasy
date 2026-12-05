@@ -3,8 +3,15 @@ package com.cineasy.app
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.TimeZone
+
+/** Cosa è appena successo: XP guadagnati, combo, livello nuovo, missione o forziere completati. */
+data class RewardEvent(
+    val id: Int, val ok: Boolean, val gain: Int, val combo: Int,
+    val levelUp: Int?, val quest: Quest?, val chest: Boolean, val newCard: Boolean, val answer: Boolean,
+)
 
 /** Progressi salvati sul telefono: schede SRS e serie di giorni. */
 class Progress(ctx: Context) {
@@ -41,6 +48,8 @@ class Progress(ctx: Context) {
         val s = Srs.streak(lastDay, p.getInt("streak", 0), t)
         p.edit().putLong("lastDay", t).putInt("streak", s).putInt("best", maxOf(s, best())).apply()
         version++
+        val c = counters()
+        if (c.session == 0) update(c.copy(session = 1), 0, true)
     }
 
     // --- Statistiche: precisione scritto / ascolto / parlato ---
@@ -53,6 +62,77 @@ class Progress(ctx: Context) {
         val m = stats()
         Stats.add(m, today(), skill, ok)
         p.edit().putString("stats", Stats.encode(m)).apply()
+        version++
+        answer(ok, skill == Skill.PARLATO)
+    }
+
+    // --- Gioco: XP, combo, missioni del giorno ---
+    /** Ultima ricompensa: l'overlay la mostra e fa suonare/vibrare il telefono. */
+    var reward by mutableStateOf<RewardEvent?>(null)
+        private set
+    private var eventId = 0
+
+    /** Risposte giuste di fila nella schermata corrente (non salvate). */
+    var combo = 0
+        private set
+
+    fun resetCombo() { combo = 0 }
+
+    val xp: Int get() = p.getInt("xp", 0)
+
+    fun counters(): DayCounters {
+        val parts = p.getString("dc", null)?.split("|")
+        return if (parts?.size == 2 && parts[0].toLongOrNull() == today()) DayCounters.decode(parts[1]) else DayCounters()
+    }
+
+    private fun claimed(): Set<Int> {
+        val parts = p.getString("qc", null)?.split("|")
+        if (parts?.size != 2 || parts[0].toLongOrNull() != today()) return emptySet()
+        return parts[1].split(",").mapNotNull { it.toIntOrNull() }.toSet()
+    }
+
+    fun quests(): List<Pair<Quest, Boolean>> {
+        val c = claimed()
+        return Rewards.questsOf(today()).mapIndexed { i, q -> q to (i in c) }
+    }
+
+    private fun answer(ok: Boolean, spoken: Boolean) {
+        combo = if (ok) combo + 1 else 0
+        val c = counters()
+        update(
+            c.copy(
+                right = c.right + if (ok) 1 else 0,
+                maxCombo = maxOf(c.maxCombo, combo),
+                spoken = c.spoken + if (ok && spoken) 1 else 0,
+            ),
+            Rewards.gain(combo), ok, answer = true,
+        )
+    }
+
+    /** Voce nuova scoperta: entra nell'album. */
+    fun learnedNew() {
+        val c = counters()
+        update(c.copy(learned = c.learned + 1), Rewards.XP_LEARN, true, newCard = true)
+    }
+
+    private fun update(c: DayCounters, gain: Int, ok: Boolean, newCard: Boolean = false, answer: Boolean = false) {
+        val before = xp
+        var total = before + gain
+        val done = claimed().toMutableSet()
+        var quest: Quest? = null
+        Rewards.questsOf(today()).forEachIndexed { i, q ->
+            if (i !in done && c.get(q.kind) >= q.goal) { done += i; total += Rewards.XP_QUEST; quest = q }
+        }
+        val chest = quest != null && done.size == 3
+        if (chest) total += Rewards.XP_CHEST
+        p.edit()
+            .putInt("xp", total)
+            .putString("dc", "${today()}|${c.encode()}")
+            .putString("qc", "${today()}|${done.joinToString(",")}")
+            .apply()
+        val lvBefore = Rewards.level(before)
+        val lvAfter = Rewards.level(total)
+        reward = RewardEvent(++eventId, ok, total - before, combo, if (lvAfter > lvBefore) lvAfter else null, quest, chest, newCard, answer)
         version++
     }
 
@@ -93,11 +173,16 @@ class Progress(ctx: Context) {
 
     fun gameDone(id: String) {
         p.edit().putLong("gamesDay", today()).putStringSet("games", gamesDone() + id).apply()
-        version++
+        val c = counters()
+        update(c.copy(games = c.games + 1), 0, true)
     }
 
     fun best(game: String): Int = p.getInt("best:$game", 0)
     fun setBest(game: String, v: Int) { if (v > best(game)) p.edit().putInt("best:$game", v).apply() }
+
+    var sounds: Boolean
+        get() = p.getBoolean("sounds", true)
+        set(v) { p.edit().putBoolean("sounds", v).apply(); version++ }
 
     // --- Aggiornamenti ---
     var autoUpdate: Boolean

@@ -63,11 +63,14 @@ fun App() {
     val updater = remember { Updater(ctx, progress) }
     LaunchedEffect(Unit) { updater.autoCheck() }
     DisposableEffect(Unit) { onDispose { voice.shutdown() } }
-    // Schermate: "home", "lesson:N", "session", "tones", "games", "test"
+    // Schermate: "home", "lesson:N", "session", "tones", "games", "test", "album"
     var route by rememberSaveable { mutableStateOf("home") }
     BackHandler(enabled = route != "home") { route = "home" }
     // Ricorda dove eri: la home propone "Riprendi".
-    LaunchedEffect(route) { if (route != "home" && route != "test") progress.lastRoute = route }
+    LaunchedEffect(route) {
+        progress.resetCombo()
+        if (route != "home" && route != "test" && route != "album") progress.lastRoute = route
+    }
 
     Surface(Modifier.fillMaxSize(), color = Ancient.Rice) {
         Box(Modifier.safeDrawingPadding()) {
@@ -84,9 +87,11 @@ fun App() {
                     r == "tones" -> ToneScreen(voice, progress, home)
                     r == "games" -> GamesScreen(course, voice, progress, home)
                     r == "test" -> TestScreen(course, voice, progress, home)
+                    r == "album" -> AlbumScreen(course, voice, progress, home)
                     else -> Home(course, voice, progress, updater) { route = it }
                 }
             }
+            RewardOverlay(progress)
         }
     }
 }
@@ -114,6 +119,7 @@ fun Home(course: Course, voice: ChineseVoice, progress: Progress, updater: Updat
     val due = cards.count { it.value.due <= today }
     val level = Stats.level(cards.values.map { it.box }, all.size)
     val gamesDone = remember(ver) { progress.gamesDone() }
+    var showStats by rememberSaveable { mutableStateOf(false) }
     val resume = remember(ver) { progress.lastRoute?.let { r -> routeLabel(r, course, progress)?.let { r to it } } }
 
     LazyColumn(
@@ -122,9 +128,29 @@ fun Home(course: Course, voice: ChineseVoice, progress: Progress, updater: Updat
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("汉字积木", fontSize = 40.sp, color = Ancient.Cinnabar, fontWeight = FontWeight.Bold)
-                Text("Cinese a mattoni", fontSize = 20.sp, color = Ancient.Ink)
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("汉字积木", fontSize = 30.sp, color = Ancient.Cinnabar, fontWeight = FontWeight.Bold)
+                    Text("Cinese a mattoni", fontSize = 16.sp, color = Ancient.Ink)
+                }
+                Text(
+                    if (progress.sounds) "🔊" else "🔇", fontSize = 26.sp,
+                    modifier = Modifier.clickable { progress.sounds = !progress.sounds }.padding(8.dp),
+                )
+            }
+        }
+        item { PlayCard(progress, due, newLeft = all.count { it.hanzi !in cards }, go = go) }
+        item { QuestCard(remember(ver) { progress.quests() }, remember(ver) { progress.counters() }) }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ModeTile("🎴", "Album", "图鉴", "${cards.size}/${all.size}", Ancient.Indigo, Modifier.weight(1f)) { go("album") }
+                ModeTile("🎲", "Giochi", "游戏", "${gamesDone.size}/3 oggi", Ancient.Ochre, Modifier.weight(1f)) { go("games") }
+            }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ModeTile("🎵", "Toni", "声调", "orecchio e voce", Ancient.Jade, Modifier.weight(1f)) { go("tones") }
+                ModeTile("🎯", "Test", "测验", "10 domande", Ancient.Cinnabar, Modifier.weight(1f)) { go("test") }
             }
         }
         item { UpdateCard(updater, progress) }
@@ -144,16 +170,21 @@ fun Home(course: Course, voice: ChineseVoice, progress: Progress, updater: Updat
                 }
             }
         }
-        // ---- Progressi ----
+        // ---- Progressi (statistiche dettagliate, a scomparsa) ----
         item {
-            SoftCard(Modifier.fillMaxWidth()) {
-                Text("I tuoi progressi · 我的进步", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Ancient.Cinnabar)
+            SoftCard(Modifier.fillMaxWidth().clickable { showStats = !showStats }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Statistiche · 统计", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Ancient.Cinnabar,
+                        modifier = Modifier.weight(1f))
+                    Text(if (showStats) "▲" else "▼", color = Ancient.InkSoft)
+                }
+                if (showStats) {
                 Spacer(Modifier.size(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     ProgressRing(cards.size, all.size)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Livello · 等级", fontSize = 12.sp, color = Ancient.InkSoft)
+                        Text("Padronanza · 掌握", fontSize = 12.sp, color = Ancient.InkSoft)
                         Text("${level.first} · ${level.second}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text("voci imparate su tutto il corso", fontSize = 12.sp, color = Ancient.InkSoft)
                     }
@@ -181,31 +212,6 @@ fun Home(course: Course, voice: ChineseVoice, progress: Progress, updater: Updat
                 Spacer(Modifier.size(12.dp))
                 Text("Punteggi dei test · 测验成绩", fontSize = 13.sp, color = Ancient.InkSoft)
                 TestLine(remember(ver) { progress.tests() })
-            }
-        }
-        // ---- Scelta: Allenamento o Test ----
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                SoftCard(Modifier.weight(1f)) {
-                    Text("🌱", fontSize = 30.sp)
-                    Text("Allenamento", fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("练习", fontSize = 13.sp, color = Ancient.InkSoft)
-                    Text("Con aiuti e spiegazioni. Conta per la serie.", fontSize = 13.sp, color = Ancient.InkSoft)
-                    Spacer(Modifier.size(8.dp))
-                    BiButton("Sessione 10 min", "十分钟", Modifier.fillMaxWidth()) { go("session") }
-                    Spacer(Modifier.size(6.dp))
-                    BiButton("Giochi ${gamesDone.size}/3", "游戏", Modifier.fillMaxWidth(), container = Ancient.Ochre) { go("games") }
-                    Spacer(Modifier.size(6.dp))
-                    BiButton("Toni", "声调", Modifier.fillMaxWidth(), container = Ancient.Jade) { go("tones") }
-                }
-                SoftCard(Modifier.weight(1f)) {
-                    Text("🎯", fontSize = 30.sp)
-                    Text("Test", fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("测验", fontSize = 13.sp, color = Ancient.InkSoft)
-                    Text("10 domande senza aiuti: scritto e ascolto. Il punteggio resta nel grafico.",
-                        fontSize = 13.sp, color = Ancient.InkSoft)
-                    Spacer(Modifier.size(8.dp))
-                    BiButton("Inizia il test", "开始", Modifier.fillMaxWidth(), container = Ancient.Indigo) { go("test") }
                 }
             }
         }

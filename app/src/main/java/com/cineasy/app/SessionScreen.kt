@@ -53,6 +53,9 @@ fun SessionScreen(course: Course, voice: ChineseVoice, progress: Progress, back:
         }
     }
     val retried = remember { mutableSetOf<String>() }
+    val newCards = remember { mutableStateListOf<String>() }
+    val xpStart = remember { progress.xp }
+    var bestCombo by remember { mutableIntStateOf(0) }
     val startedAt = remember { System.currentTimeMillis() }
     var pos by remember { mutableIntStateOf(saved?.first ?: 0) }
     var right by remember { mutableIntStateOf(0) }
@@ -72,7 +75,7 @@ fun SessionScreen(course: Course, voice: ChineseVoice, progress: Progress, back:
             }
         }
         LinearProgressIndicator(
-            progress = { if (queue.isEmpty()) 1f else pos.toFloat() / queue.size },
+            progress = { if (queue.isEmpty()) 1f else minOf(pos, queue.size).toFloat() / queue.size },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             color = Ancient.Cinnabar, trackColor = Ancient.Mist,
         )
@@ -81,7 +84,7 @@ fun SessionScreen(course: Course, voice: ChineseVoice, progress: Progress, back:
             transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(250)) },
             label = "card",
         ) { p ->
-            if (p < 0) SessionDone(queue.isEmpty(), right, asked, progress, back)
+            if (p < 0) SessionDone(queue.isEmpty(), right, asked, bestCombo, progress.xp - xpStart, newCards.mapNotNull { byHanzi[it] }, progress, back)
             else {
                 val (h, isNew) = queue[p]
                 val e = byHanzi.getValue(h)
@@ -89,10 +92,11 @@ fun SessionScreen(course: Course, voice: ChineseVoice, progress: Progress, back:
                     val today = progress.today()
                     val old = progress.cards()[h]
                     when {
-                        isNew || old == null -> progress.put(h, Srs.learn(today))
+                        isNew || old == null -> { progress.put(h, Srs.learn(today)); progress.learnedNew(); newCards.add(h) }
                         else -> {
                             asked++
                             if (correct) right++
+                            bestCombo = maxOf(bestCombo, progress.combo)
                             progress.put(h, Srs.review(old, correct, today))
                             progress.record(Skill.ASCOLTO, correct)
                             // Sbagliata: torna una volta in fondo alla sessione.
@@ -178,16 +182,29 @@ private fun SessionCard(e: Entry, isNew: Boolean, pool: List<Entry>, voice: Chin
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SessionDone(empty: Boolean, right: Int, asked: Int, progress: Progress, back: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
+private fun SessionDone(empty: Boolean, right: Int, asked: Int, bestCombo: Int, xp: Int, newCards: List<Entry>,
+                        progress: Progress, back: () -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)) {
         Text(if (empty) "🍵" else "🏮", fontSize = 72.sp)
         if (empty) Bi("Niente da ripassare oggi", "今天没有复习")
         else Bi("Sessione completata!", "完成了！")
-        if (asked > 0) Text("Ripassi giusti · 对了: $right / $asked", fontSize = 17.sp)
-        Text("🔥 ${progress.streak()} giorni di fila · 连续${progress.streak()}天", fontSize = 18.sp,
-            color = Ancient.Cinnabar, fontWeight = FontWeight.SemiBold)
-        BiButton("Torna alle lezioni", "返回", onClick = back)
+        if (xp > 0) Text("+$xp XP", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Ancient.Ochre)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (asked > 0) StatTile("$right/$asked", "ripassi giusti", "对了", Modifier.weight(1f))
+            if (bestCombo > 1) StatTile("🔥 $bestCombo", "combo migliore", "连对", Modifier.weight(1f))
+            StatTile("${progress.streak()}", "giorni di fila", "连续", Modifier.weight(1f))
+        }
+        if (newCards.isNotEmpty()) {
+            Bi("Nuove carte nell'album!", "新卡片")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                newCards.forEach { CollectCard(it, Rarity.COMMON, Modifier.width(80.dp)) }
+            }
+        }
+        BiButton("Torna alla home", "返回", onClick = back)
     }
 }
